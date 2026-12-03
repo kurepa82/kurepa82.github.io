@@ -6,12 +6,14 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="description" content="Academia Ideantes · Club Oratoria. Espacio privado del programa.">
 <title>Academia Ideantes</title>
+<link rel="icon" type="image/png" href="voxy.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Anton&family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,500..900,100,1;1,9..144,500..900,100,1&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#0d0814;--pn:#171027;--ln:#2d2147;--mg:#CA09D4;--mg2:#7a1fd1;--ye:#FFD54F;--tx:#F4F1EA;--mu:#b5a8cf}
+:root{--bg:#0E0A13;--pn:#171027;--ln:#2d2147;--mg:#CA09D4;--mg2:#7a1fd1;--ye:#FFD54F;--tx:#F4F1EA;--mu:#b5a8cf;--glow:rgba(202,9,212,.45);--glass:rgba(255,255,255,.045);--edge:rgba(229,139,224,.3)}
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--bg);color:var(--tx);font-family:Cambria,Georgia,serif;font-size:18px;line-height:1.55}
-body{min-height:100vh;background:radial-gradient(900px 500px at 85% -10%,#4a128a55,transparent),radial-gradient(700px 400px at -10% 30%,#ca09d422,transparent),var(--bg)}
+body{min-height:100vh;background:var(--bg);position:relative;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(40vmax 40vmax at 8% 12%,rgba(202,9,212,.2),transparent 60%),radial-gradient(45vmax 45vmax at 95% 38%,rgba(91,61,245,.16),transparent 60%),radial-gradient(40vmax 40vmax at 40% 100%,rgba(201,48,192,.16),transparent 60%),radial-gradient(circle at 20px 30px,rgba(229,139,224,.65) 0 1.4px,transparent 2.6px) 0 0/230px 190px,radial-gradient(circle at 140px 110px,rgba(233,199,74,.5) 0 1.4px,transparent 2.6px) 0 0/310px 260px,radial-gradient(circle at 90px 150px,rgba(255,255,255,.4) 0 1px,transparent 2px) 0 0/170px 210px}
 button,textarea{font:inherit}button{cursor:pointer}
 :focus-visible{outline:2px solid var(--ye);outline-offset:2px}
 .w{display:inline-block;width:12px;height:16px;border-radius:2px;background:#3a2b5c;flex:none}
@@ -112,10 +114,25 @@ select{width:100%;padding:13px 14px;border-radius:10px;border:1px solid var(--ln
 .ex{margin:10px 0}.ex summary{cursor:pointer;color:var(--ye);padding:4px 0}.ex .quote{margin:8px 0 4px}
 .fr{margin-bottom:6px}
 .tm{font-family:var(--disp);font-weight:900;font-size:3.4rem;line-height:1;margin:6px 0 12px}.tm.low{color:var(--ye)}
+
+/* === Voxy Mascot & Estilo neón de vidrio (igual al index principal) === */
+.voxy-badge{display:inline-flex;align-items:center;justify-content:center;position:relative;flex-shrink:0}
+.voxy-badge img{display:block;object-fit:contain;filter:drop-shadow(0 6px 18px rgba(202,9,212,.45))}
+.voxy-login{width:124px;height:124px;margin:0 auto 10px;border-radius:50%;background:radial-gradient(circle at 50% 55%,rgba(202,9,212,.28),rgba(233,199,74,.14) 60%,transparent 75%);display:grid;place-items:center;animation:voxyFloat 3.6s ease-in-out infinite}
+.voxy-login img{width:110px;height:110px}
+.voxy-nav{width:40px;height:40px;border-radius:50%;background:radial-gradient(circle,rgba(202,9,212,.3),transparent 72%)}
+.voxy-nav img{width:38px;height:38px}
+@keyframes voxyFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@media(prefers-reduced-motion:reduce){.voxy-login{animation:none}}
+.box,.mo,.blk,.hero,.pnl{background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.02))!important;border:1px solid var(--edge)!important;box-shadow:0 18px 50px -26px var(--glow)!important;backdrop-filter:blur(12px)}
+.hero{background:linear-gradient(120deg,rgba(202,9,212,.32),rgba(88,50,230,.24) 60%,rgba(20,14,30,.65))!important}
+header{background:rgba(22,15,34,.74);backdrop-filter:blur(16px);border-bottom:1px solid var(--edge);box-shadow:0 10px 40px -12px var(--glow)}
+input,textarea,select{background:rgba(14,10,19,.75)!important;border-color:var(--edge)!important}
 </style>
 </head>
 <body>
-<section id="login"><div class="box">
+<section id="login"><div class="box" style="text-align:center">
+  <div class="voxy-badge voxy-login" aria-hidden="true"><img src="voxy.png" alt="Voxy, mascota de Academia Ideantes"></div>
   <h1>Academia <em class="ac">Ideantes</em></h1>
   <p class="mu" style="margin:0 0 18px">Entrá con el código personal que te enviamos al sumarte al programa.</p>
   <input id="pw" type="password" placeholder="Tu código personal" aria-label="Código personal" autocapitalize="off" autocomplete="off">
@@ -125,7 +142,7 @@ select{width:100%;padding:13px 14px;border-radius:10px;border:1px solid var(--ln
 </div></section>
 
 <div id="app">
-  <header><b><span class="w ye"></span>Academia Ideantes · Club Oratoria</b><div class="hn"><span id="stt" class="stt"></span><button class="lk" id="hh" type="button">Inicio</button><button class="lk" id="hp" type="button">Mi pitch</button><button class="lk" id="hb" type="button">Mi bitácora</button><button class="lk" id="out" type="button">Salir</button></div></header>
+  <header><b><span class="voxy-badge voxy-nav"><img src="voxy.png" alt="Voxy"></span>Academia Ideantes · Club Oratoria</b><div class="hn"><span id="stt" class="stt"></span><button class="lk" id="hh" type="button">Inicio</button><button class="lk" id="hp" type="button">Mi pitch</button><button class="lk" id="hb" type="button">Mi bitácora</button><button class="lk" id="out" type="button">Salir</button></div></header>
   <main id="main"></main>
 </div>
 
@@ -207,7 +224,6 @@ var PIN={
  eg:{i:"crown",s:"d",a:"#FFE27A",b:"#E8541E",r:"#FFF0B3",d:"#7a2a00",l:"Egresada",h:"Comunicar con claridad, confianza y propósito"}};
 var SH={c:"M100 12a88 88 0 1 0 .01 0Z",h:"M100 10L176 54V146L100 190L24 146V54Z",s:"M100 12L172 38V104C172 148 140 176 100 192C60 176 28 148 28 104V38Z",d:"M100 8L190 100L100 192L10 100Z"};
 var IC={win:"M28 88V44a22 22 0 0 1 44 0V88ZM48 24h4v30h18v4H52v30h-4V58H30v-4h18Z",bulb:"M50 12a26 26 0 0 0-14 48v10h28V60A26 26 0 0 0 50 12ZM38 76h24v5a12 8 0 0 1-24 0Z",mic:"M50 10a14 14 0 0 1 14 14v22a14 14 0 0 1-28 0V24a14 14 0 0 1 14-14ZM28 44h6v2a16 16 0 0 0 32 0v-2h6v2a22 22 0 0 1-19 21.8V80h11v6H36v-6h11V67.8A22 22 0 0 1 28 46Z",book:"M50 26C40 18 26 18 12 22v54c14-4 28-4 38 4 10-8 24-8 38-4V22C74 18 60 18 50 26ZM48 30h4v46h-4Z",star:"M50 8l13 26 28 4-20 20 5 28-26-14-26 14 5-28L9 38l28-4Z",news:"M14 20h56v60H20a6 6 0 0 1-6-6ZM74 34h12v40a6 6 0 0 1-12 0ZM24 30h36v10H24ZM24 48h36v5H24ZM24 58h36v5H24ZM24 68h22v5H24Z",mega:"M12 38h20l34-22v64L32 62H12ZM20 64h12l4 22H24ZM72 36l6-6a28 28 0 0 1 0 40l-6-6a20 20 0 0 0 0-28Z",flag:"M20 10h8v82h-8ZM32 14c14-8 24 8 40 0v38c-16 8-26-8-40 0Z",crown:"M12 74V32l22 20 16-28 16 28 22-20v42ZM12 82h76v8H12Z"};
-// n = encuentros necesarios (mes-clase). Si cambiás la cantidad de clases, ajustá "1-3" y "2-3".
 function BG(){var mq=["Encontré mi voz","Mi idea ya tiene historia","Estoy lista para que me escuchen"],a=[
  {k:"w1",t:"Primera luz",q:"Se encendió la primera luz",d:"Completé mi primer encuentro.",n:["0-0"]},
  {k:"nu",t:"Idea Núcleo",q:"Ya sé qué quiero decir",d:"Puse en palabras mi historia y mi idea.",n:["0-0","0-1"]}];
@@ -242,175 +258,4 @@ function draw(b,nm,H,cb){H=H||1350;var c=document.createElement("canvas");c.widt
  for(i=0;i<80;i++){x.fillStyle="rgba(255,255,255,"+(.2+(i%5)*.12)+")";x.fillRect((i*173)%1080,(i*97)%H,2+i%3,2+i%3)}
  var gl=x.createRadialGradient(540,py+ph*.45,20,540,py+ph*.45,pw*.95);gl.addColorStop(0,"rgba(255,213,79,.4)");gl.addColorStop(1,"rgba(255,213,79,0)");x.fillStyle=gl;x.fillRect(0,py-300,1080,ph+600);
  x.textAlign="left";x.fillStyle="#F4F1EA";x.font="600 28px "+SANS;if("letterSpacing"in x)x.letterSpacing="4px";x.fillText("IDEANTES · CLUB ORATORIA",80,top);if("letterSpacing"in x)x.letterSpacing="0px";
- var fs=b.q.length>20?92:124,ws=b.q.toUpperCase().split(" "),ln=[],l="";x.font=fs+"px "+HEAD;ws.forEach(function(p){var q=l?l+" "+p:p;if(x.measureText(q).width>920&&l){ln.push(l);l=p}else l=q});ln.push(l);
- ln.forEach(function(t,k){x.fillStyle=k===ln.length-1?"#FFD54F":"#F4F1EA";x.fillText(t,80,top+fs+k*(fs+4))});
- var qy=top+fs+(ln.length-1)*(fs+4)+40;x.font="600 26px "+SANS;var tl="HABILIDAD DESBLOQUEADA",qw=x.measureText(tl).width+56;rr(x,80,qy,qw,56,28);x.fillStyle="#CA09D4";x.fill();x.fillStyle="#fff";x.fillText(tl,108,qy+38);
- x.font="italic 600 46px Fraunces,Georgia,serif";x.fillStyle="#F4F1EA";var sw=b.h.split(" "),sl=[],q2="";sw.forEach(function(p){var z=q2?q2+" "+p:p;if(x.measureText(z).width>920&&q2){sl.push(q2);q2=p}else q2=z});sl.push(q2);sl.forEach(function(t,k){x.fillText(t,80,qy+56+58+k*54)});
- function fin(){x.fillStyle="#fff";spk(x,px-30,py+ph*.2,34);spk(x,px+pw+40,py+ph*.12,24);spk(x,px+pw+10,py+ph*.62,18);spk(x,px-6,py+ph*.7,14);
-  x.textAlign="left";x.fillStyle="#F4F1EA";x.font="600 32px "+SANS;x.fillText((nm?nm+" · ":"")+MESES[d.getMonth()]+" "+d.getFullYear(),80,H-56);x.textAlign="right";x.fillStyle="#b5a8cf";x.font="600 28px "+SANS;x.fillText("club-oratoria.com",1000,H-56);cb(c)}
- var im=new Image();im.onload=function(){x.drawImage(im,px,py,pw,ph);x.textAlign="center";x.fillStyle="#4a1a6b";x.font="700 "+Math.round(19*sc)+"px Fraunces,Georgia,serif";x.fillText(P.l,px+100*sc,py+168*sc);fin()};im.onerror=fin;
- im.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(pinSVG(b,{nolabel:1,u:"s"}))}
-function confetti(){if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)return;var cl=["#FFD54F","#CA09D4","#7a1fd1","#FF6FB5","#2DD4A8"];for(var i=0;i<36;i++){var e=document.createElement("i");e.className="cf";e.style.left=Math.random()*100+"vw";e.style.background=cl[i%5];e.style.animationDelay=Math.random()*.5+"s";e.style.transform="rotate("+Math.random()*360+"deg)";document.body.appendChild(e);setTimeout(function(n){n.remove()},2600,e)}}
-function eu(t){return encodeURIComponent(t)}
-function openB(k){var b=BG().filter(function(z){return z.k===k})[0];if(!b)return;var d=new Date(),o=document.createElement("div");o.className="ov";
- o.innerHTML='<div class="pnl" role="dialog" aria-label="Ventana"><button class="lk" id="mx" type="button" style="float:right">Cerrar</button><h3 style="margin:0 0 6px">Tu pin: '+b.t+'</h3><div class="hab" style="margin:0 0 12px"><span class="eb">Habilidad ganada</span><p>'+b.h+'</p></div><div id="cvw"></div><label class="f" for="nm">Tu nombre en la imagen<span>Opcional</span></label><input id="nm" autocomplete="off"><div class="sh"><button class="btn" id="sl" type="button">Publicar en LinkedIn</button><button class="btn ghost" id="ss" type="button">Descargar para Stories (9:16)</button><button class="btn ghost" id="sd" type="button">Descargar para feed (4:5)</button><button class="btn ghost" id="sc" type="button">Sumar a mis certificaciones</button><button class="btn ghost" id="sw" type="button">WhatsApp</button><button class="btn ghost" id="sx" type="button">X</button><button class="btn ghost" id="sp" type="button">Copiar texto</button>'+(navigator.share?'<button class="btn ghost" id="sn" type="button">Compartir…</button>':'')+'</div><p class="note" id="sm">En LinkedIn e Instagram, descargá la imagen y adjuntala a tu publicación.</p></div>';
- document.body.appendChild(o);var nm=$("nm");nm.value=ld("nm")||ALUMNAS[U]||"";
- function rd(){if(!$("cvw"))return;draw(b,nm.value.trim(),1350,function(c){if(!$("cvw"))return;cvs=c;$("cvw").innerHTML="";$("cvw").appendChild(c)})}
- (document.fonts&&document.fonts.load?Promise.all([document.fonts.load("124px Anton"),document.fonts.load("600 28px Poppins"),document.fonts.load("700 28px Fraunces"),document.fonts.load("italic 600 46px Fraunces")]):Promise.resolve()).then(rd,rd);
- nm.oninput=function(){sv("nm",nm.value);rd()};
- function msg(t){$("sm").textContent=t}
- function dl(H,f){draw(b,nm.value.trim(),H,function(cv2){cv2.toBlob(function(bl){var a=document.createElement("a");a.href=URL.createObjectURL(bl);a.download="ideantes-"+b.k+"-"+f+".png";document.body.appendChild(a);a.click();a.remove();msg("Imagen descargada. Adjuntala a tu publicación.")})})}
- $("mx").onclick=function(){o.remove()};o.onclick=function(e){if(e.target===o)o.remove()};
- $("sd").onclick=function(){dl(1350,"feed")};$("ss").onclick=function(){dl(1920,"stories")};
- $("sl").onclick=function(){window.open("https://www.linkedin.com/feed/?shareActive=true&text="+eu(txt(b)),"_blank");msg("Se abre LinkedIn con el texto. Descargá la imagen y adjuntala.")};
- $("sc").onclick=function(){window.open("https://www.linkedin.com/profile/add?startTask=CERTIFICATION_NAME&name="+eu(b.t+" · IDEANTES")+"&organizationName="+eu("Club Oratoria")+"&issueYear="+d.getFullYear()+"&issueMonth="+(d.getMonth()+1)+"&certUrl="+eu(SITE),"_blank")};
- $("sw").onclick=function(){window.open("https://wa.me/?text="+eu(txt(b)),"_blank")};
- $("sx").onclick=function(){window.open("https://twitter.com/intent/tweet?text="+eu(txt(b)),"_blank")};
- $("sp").onclick=function(){var t=txt(b);if(navigator.clipboard)navigator.clipboard.writeText(t).then(function(){msg("Texto copiado.")},function(){window.prompt("Copiá el texto:",t)});else window.prompt("Copiá el texto:",t)};
- if($("sn"))$("sn").onclick=function(){draw(b,nm.value.trim(),1350,function(cv2){cv2.toBlob(function(bl){var f=new File([bl],"ideantes.png",{type:"image/png"});if(navigator.canShare&&navigator.canShare({files:[f]}))navigator.share({files:[f],text:txt(b)}).catch(function(){});else navigator.share({text:txt(b)}).catch(function(){})})})}}
-function api(q){return fetch(SYNC_URL+"?"+q).then(function(r){return r.json()}).then(function(r){syncOK=!!(r&&r.ok);upd();return r},function(e){syncOK=false;upd();throw e})}
-function upd(){var e=$("stt");if(!e)return;e.textContent=!canStore?"⚠ No se está guardando":(SYNC_URL?(syncOK===true?"✓ Sincronizado":(syncOK===false?"Guardado acá · sin conexión":"✓ Guardado")):"✓ Guardado en este dispositivo");e.className="stt"+(canStore?"":" bad")}
-function pend(){try{return JSON.parse(ld("pend")||"[]")}catch(e){return[]}}
-function applyDone(list){all().forEach(function(p){var k=id(p[0],p[1]);sv("d"+k,list.indexOf(k)>-1?"1":"")});pend().forEach(function(it){sv("d"+it.k,it.v?"1":"")})}
-function flush(){if(!SYNC_URL)return;var q=pend();if(!q.length)return;var it=q[0];api("action=save&code="+eu(U)+"&id="+eu(it.k)+"&v="+it.v+"&t="+eu(it.t||"")).then(function(r){if(r&&r.ok){var q2=pend();q2.shift();sv("pend",JSON.stringify(q2));flush()}}).catch(function(){})}
-function sync(k,v,t){if(!SYNC_URL)return;var q=pend();q.push({k:k,v:v,t:t});sv("pend",JSON.stringify(q));flush()}
-var inEnc=false;
-function tick(el,ok){if(!el)return;var d=new Date();el.textContent=ok?"✓ Guardado a las "+("0"+d.getHours()).slice(-2)+":"+("0"+d.getMinutes()).slice(-2):"⚠ No se pudo guardar en este navegador. Descargá una copia desde Mi bitácora.";el.style.color=ok?"#7be0a8":"var(--ye)"}
-function chk(k,v){sv(k,v);try{return canStore&&ld(k)===v}catch(e){return false}}
-function ents(){try{return JSON.parse(ld("bit")||"[]")}catch(e){return[]}}
-function esc(t){return String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}
-function ttl(e){if(!e)return"";var p=e.split("-"),m=MONTHS[+p[0]],c=m&&m.c[+p[1]];return c?c.n:""}
-function shareBit(en){if(!SYNC_URL)return;fetch(SYNC_URL,{method:"POST",body:JSON.stringify({action:"bit",code:U,id:String(en.i),e:ttl(en.e),a:en.a,b:en.b,c:en.c})}).then(function(r){return r.json()}).then(function(r){if(r&&r.ok){var L=ents();L.forEach(function(x){if(x.i===en.i)x.ok=1});sv("bit",JSON.stringify(L))}}).catch(function(){})}
-function flushBit(){ents().forEach(function(x){if(x.sh&&!x.ok)shareBit(x)})}
-function allKeys(){var pre="u:"+U+":",o={};try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k.indexOf(pre)===0)o[k.slice(pre.length)]=localStorage.getItem(k)}}catch(e){}Object.keys(mem).forEach(function(k){if(k.indexOf(pre)===0)o[k.slice(pre.length)]=mem[k]});return o}
-function bit(pre){inEnc=true;var L=ents().slice().reverse(),o='<option value="">Ninguno</option>';
- all().forEach(function(p){var k=id(p[0],p[1]);o+='<option value="'+k+'"'+(pre===k?" selected":"")+'>'+esc(MONTHS[p[0]].c[p[1]].n)+'</option>'});
- var h='<button class="lk back" id="bk" type="button">← Volver al inicio</button><div class="top"><span class="eb">Mi bitácora</span><h1>Lo que voy <em class="ac">descubriendo</em></h1><p class="mu g">Anotá lo que aprendés, lo que te cuesta y tu próximo paso. Es tuya: vos decidís si compartir una entrada con tu coach.</p></div>'
- +'<section class="blk"><div class="hd"><span class="num">+</span><h3>Nueva entrada</h3></div><label class="f" for="be">Sobre qué encuentro<span>Opcional</span></label><select id="be">'+o+'</select><label class="f" for="ba">Lo que aprendí</label><textarea id="ba"></textarea><label class="f" for="bb">Lo que me costó</label><textarea id="bb"></textarea><label class="f" for="bc">Mi próximo paso será…</label><textarea id="bc"></textarea>'
- +(SYNC_URL?'<label class="ck"><input type="checkbox" id="bs"><span>Compartir esta entrada con mi coach</span></label>':'')
- +'<p><button class="btn" id="bg" type="button">Guardar entrada</button> <span class="note" id="bm"></span></p></section>';
- h+='<section class="blk" id="bl"><div class="hd"><span class="num">'+L.length+'</span><h3>Mis entradas</h3></div>';
- if(!L.length)h+='<p class="mu" style="margin:0">Todavía no escribiste ninguna. Tu primera entrada puede ser cortita.</p>';
- L.forEach(function(en){h+='<article class="en"><div class="eh"><span class="eb">'+new Date(en.d).toLocaleDateString("es-AR",{day:"numeric",month:"long",year:"numeric"})+(en.e?' · '+esc(ttl(en.e)):'')+'</span><button class="lk" data-del="'+en.i+'" type="button">Borrar</button></div>'
-  +(en.a?'<p><b>Aprendí:</b> '+esc(en.a)+'</p>':'')+(en.b?'<p><b>Me costó:</b> '+esc(en.b)+'</p>':'')+(en.c?'<p><b>Mi próximo paso será:</b> '+esc(en.c)+'</p>':'')+(en.sh?'<p class="note">'+(en.ok?'Compartida con tu coach ✓':'Pendiente de enviar a tu coach')+'</p>':'')+'</article>'});
- h+='</section><section class="blk"><div class="hd"><span class="num">⤓</span><h3>Copia de seguridad</h3></div><p class="mu" style="margin-top:0">Descargá tu progreso y tu bitácora en un archivo. Si cambiás de dispositivo, cargalo acá y recuperás tus pines.</p><p><button class="btn ghost" id="bx" type="button">Descargar mi copia</button> <label class="btn ghost" for="bi" style="cursor:pointer">Cargar una copia</label><input id="bi" type="file" accept=".json,application/json" style="display:none"></p><p class="note" id="bn"></p></section>';
- $("main").innerHTML=h;window.scrollTo(0,0);
- $("bk").onclick=function(){home()};
- $("bg").onclick=function(){var a=$("ba").value.trim(),b=$("bb").value.trim(),c=$("bc").value.trim();if(!a&&!b&&!c){$("bm").textContent="Escribí algo en alguno de los campos.";return}
-  var en={i:Date.now(),d:new Date().toISOString(),e:$("be").value,a:a,b:b,c:c,sh:($("bs")&&$("bs").checked)?1:0,ok:0},L2=ents();L2.push(en);sv("bit",JSON.stringify(L2));if(en.sh)shareBit(en);bit(en.e)};
- document.querySelectorAll("[data-del]").forEach(function(b){b.onclick=function(){sv("bit",JSON.stringify(ents().filter(function(x){return String(x.i)!==b.dataset.del})));bit()}});
- $("bx").onclick=function(){var bl=new Blob([JSON.stringify({v:1,c:U,d:allKeys()})],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(bl);a.download="ideantes-"+U+".json";document.body.appendChild(a);a.click();a.remove();$("bn").textContent="Copia descargada."};
- $("bi").onchange=function(){var f=this.files[0];if(!f)return;var r=new FileReader();r.onload=function(){try{var j=JSON.parse(r.result);if(j&&j.d&&j.c===U){Object.keys(j.d).forEach(function(k){sv(k,j.d[k])});$("bn").textContent="Listo: recuperaste tu progreso y tu bitácora."}else $("bn").textContent="Ese archivo es de otra alumna o no es válido."}catch(e){$("bn").textContent="No pude leer el archivo."}};r.readAsText(f)}}
-var PARTS=[
- {k:"Gancho",s:"Los primeros 10 segundos",g:"Una pregunta, una escena o un dato que haga que quieran seguir escuchando. Todavía no expliques nada: abrí la puerta.",q:["¿Qué escena, pregunta o dato te frenó a vos?","¿Qué tendría que pasar en 10 segundos para que quieran seguir?"],ex:"¿Cuántas veces una chica levantó la mano en clase… y la bajó antes de que la vieran?"},
- {k:"Problema",s:"Qué duele y a quién",g:"La persona concreta, la situación y por qué importa ahora. Si no duele, nadie necesita tu solución.",q:["¿A quién le pasa, exactamente?","¿Qué le cuesta o qué pierde?","¿Por qué importa ahora?"],from:"f0-0-0",fl:"Traer mi frase del Encuentro 1",ex:"En las aulas de secundaria, muchas chicas aprenden a hablar bajito. No es falta de ideas: es falta de práctica y de espacios donde equivocarse en voz alta. Y eso les cuesta oportunidades."},
- {k:"Mercado",s:"A quién le hablás y qué tan grande es",g:"Quiénes son, dónde están y cuántas personas u organizaciones hay. Un dato con fuente vale más que un adjetivo.",q:["¿Quiénes son y dónde están?","¿Cuántos son? Si tenés un dato, citá la fuente.","¿Qué hacen hoy para resolverlo?"],ex:"Mi primer público son las escuelas secundarias de Córdoba y sus docentes, que ya buscan actividades de oralidad y no tienen un método simple."},
- {k:"Solución",s:"Qué hacés y cómo funciona",g:"Tu idea en una frase y en tres pasos, sin jerga. Tiene que entenderse en una mesa familiar.",q:["¿Qué hacés, en una frase?","¿Cómo funciona, en tres pasos?","¿Se entendería sin explicarlo dos veces?"],from:"f0-1-1",fl:"Traer lo que escribí en el Encuentro 2",ex:"Voz Alta es un taller de seis encuentros: cada chica elige una causa, escribe su historia y la defiende frente a su curso, con una guía paso a paso."},
- {k:"Valor agregado",s:"Por qué esto y por qué vos",g:"Lo que te diferencia y lo que cambia para la persona después. Acá se juega la confianza.",q:["¿Qué te diferencia?","¿Qué cambia para la persona después?","¿Por qué vos?"],from:"f0-1-2",fl:"Traer el impacto que imaginé en el Encuentro 2",ex:"Soy docente de lengua hace años: conozco el aula, el programa y cómo hablan los chicos. No es un curso externo: se integra a la materia."},
- {k:"Petición",s:"Qué necesitás",g:"Lo que pedís, concreto: qué, cuánto, para qué y en qué plazo. Si no pedís, nadie sabe cómo ayudarte.",q:["¿Qué necesitás? Dinero, tiempo, una alianza, difusión, mentoría.","¿Cuánto y para qué?","¿En qué plazo?"],ex:"Busco dos escuelas que quieran sumarse a una prueba piloto este trimestre y un espacio donde dar los talleres."},
- {k:"CTA",s:"Qué querés que hagan ahora",g:"Una sola acción, simple e inmediata, y cómo encontrarte. Cerrá con ella.",q:["¿Qué querés que hagan hoy?","¿Cómo te encuentran?","¿Es una sola acción?"],ex:"Si sos docente o directivo, escribime hoy y agendamos una charla de veinte minutos."}],
- TG=[[15,35],[35,60],[25,45],[35,60],[25,45],[20,40],[10,25]],MINW=5;
-function wc(t){t=(t||"").trim();return t?t.split(/\s+/).length:0}
-function pp(i){return ld("pt"+i)}
-function pitchCount(){var n=0;PARTS.forEach(function(p,i){if(wc(pp(i))>=MINW)n++});return n}
-function pitchWords(){var n=0;PARTS.forEach(function(p,i){n+=wc(pp(i))});return n}
-function tmf(w){var t=Math.round(w/130*60);return Math.floor(t/60)+":"+("0"+t%60).slice(-2)}
-function pitchText(lab){var o=[];PARTS.forEach(function(p,i){var t=pp(i).trim();if(t)o.push((lab?p.k.toUpperCase()+"\n":"")+t)});return o.join("\n\n")}
-function pitchCard(){var n=pitchCount(),t=PARTS.length;return'<section class="mo"><span class="eb">Herramienta</span><h3>Mi pitch</h3><p class="mu">Armalo parte a parte: gancho, problema, mercado, solución, valor agregado, petición y CTA.</p><div class="pg"><i style="width:'+Math.round(n/t*100)+'%"></i></div><p class="note" style="margin:4px 0 14px">'+n+' de '+t+' partes listas'+(n?' · ~'+tmf(pitchWords())+' hablado':'')+'</p><button class="btn" data-pitch type="button">'+(n?"Seguir armando mi pitch":"Empezar mi pitch")+'</button></section>'}
-function pitch(){inEnc=true;var first=-1,h='<button class="lk back" id="bk" type="button">← Volver al inicio</button><div class="top"><span class="eb">Mi pitch</span><h1>Armá tu pitch <em class="ac">parte a parte</em></h1><p class="mu g">Siete partes, una idea. Escribí con tus palabras y después lo ensayás en voz alta. Se guarda solo, y podés apretar Guardar cuando quieras estar segura.</p></div><div class="blk"><div class="pg"><i id="pgb"></i></div><p class="mu" id="pgt" style="margin:6px 0 0"></p></div>';
- PARTS.forEach(function(p,i){if(first<0&&wc(pp(i))<MINW)first=i});if(first<0)first=0;
- PARTS.forEach(function(p,i){h+='<details class="blk pc" id="pc'+i+'"'+(i===first?" open":"")+'><summary><span class="num" id="pn'+i+'">'+(i+1)+'</span><span class="pt"><b>'+p.k+'</b><small>'+p.s+'</small></span><span class="cnt" id="pw'+i+'"></span></summary><div class="pb"><p style="margin-top:0">'+p.g+'</p><ul>'+p.q.map(function(q){return"<li>"+q+"</li>"}).join("")+'</ul>'+(p.from?'<p><button class="btn ghost fr" data-fr="'+i+'" type="button">'+p.fl+'</button></p>':'')+'<details class="ex"><summary>Ver un ejemplo</summary><p class="quote">'+p.ex+'</p><p class="note">Ejemplo de ficción: Camila, profe de lengua en Córdoba.</p></details><label class="f" for="pt'+i+'">Tu '+p.k.toLowerCase()+'</label><textarea id="pt'+i+'" data-p="'+i+'" placeholder="Escribilo con tus palabras…"></textarea><p style="margin:10px 0 0"><button class="btn ghost" data-sv="'+i+'" type="button">Guardar esta parte</button> <span class="note" id="ps'+i+'"></span></p></div></details>'});
- h+='<section class="blk"><div class="hd"><span class="num">★</span><h3>Tu pitch completo</h3></div><p class="mu" id="pvs" style="margin-top:0"></p><p class="quote" id="pvt" style="white-space:pre-wrap"></p><div class="sh"><button class="btn" id="psv" type="button">Guardar mi pitch</button><button class="btn ghost" id="pe" type="button">Ensayar en voz alta</button><button class="btn ghost" id="pcp" type="button">Copiar</button><button class="btn ghost" id="pdl" type="button">Descargar .txt</button>'+(SYNC_URL?'<button class="btn ghost" id="psh" type="button">Compartir con mi coach</button>':'')+'</div><p class="note" id="pm"></p></section>';
- $("main").innerHTML=h;window.scrollTo(0,0);
- function refresh(){var n=0;PARTS.forEach(function(p,i){var w=wc($("pt"+i).value),g=TG[i],ok=w>=MINW;if(ok)n++;$("pn"+i).className="num"+(ok?" done":"");$("pn"+i).textContent=ok?"✓":i+1;
-   $("pw"+i).textContent=w?w+" palabras · ideal "+g[0]+"–"+g[1]:"ideal "+g[0]+"–"+g[1]+" palabras";$("pw"+i).className="cnt"+(!w?"":(w>g[1]?" hi":(w>=g[0]?" ok":"")))});
-  var tw=pitchWords();$("pgb").style.width=Math.round(n/PARTS.length*100)+"%";$("pgt").textContent=n+" de "+PARTS.length+" partes listas"+(tw?" · "+tw+" palabras · ~"+tmf(tw)+" hablado a ritmo tranquilo":"");
-  var tx=pitchText();$("pvt").textContent=tx||"Cuando escribas las partes, vas a ver tu pitch completo acá.";$("pvs").textContent=tw?"Leelo como si lo dijeras: ¿suena a vos?":"Todavía está vacío.";
-  if(n===PARTS.length&&ld("ptpin")!=="1"){sv("ptpin","1");$("pm").innerHTML="🎉 ¡Ganaste el pin “Pitch armado”! Lo ves en tu colección.";confetti()}}
- PARTS.forEach(function(p,i){var t=$("pt"+i);t.value=pp(i);t.oninput=function(){sv("pt"+i,t.value);refresh()}});
- document.querySelectorAll("[data-fr]").forEach(function(b){var i=+b.dataset.fr,src=ld(PARTS[i].from);if(!src.trim()){b.disabled=true;b.textContent=PARTS[i].fl+" (todavía no escribiste nada ahí)";return}b.onclick=function(){var t=$("pt"+i);t.value=t.value.trim()?t.value.trim()+"\n"+src:src;t.oninput()}});
- document.querySelectorAll("details.pc").forEach(function(d){d.addEventListener("toggle",function(){if(d.open)document.querySelectorAll("details.pc").forEach(function(o){if(o!==d)o.open=false})})});
- $("bk").onclick=function(){home()};
- document.querySelectorAll("[data-sv]").forEach(function(b){var i=+b.dataset.sv;b.onclick=function(){tick($("ps"+i),chk("pt"+i,$("pt"+i).value));upd()}});
- $("psv").onclick=function(){var ok=true;PARTS.forEach(function(p,i){ok=chk("pt"+i,$("pt"+i).value)&&ok});tick($("pm"),ok);upd()};
- $("pe").onclick=function(){ens()};
- $("pcp").onclick=function(){var t=pitchText();if(!t){$("pm").textContent="Escribí alguna parte primero.";return}if(navigator.clipboard)navigator.clipboard.writeText(t).then(function(){$("pm").textContent="Pitch copiado."},function(){window.prompt("Copiá tu pitch:",t)});else window.prompt("Copiá tu pitch:",t)};
- $("pdl").onclick=function(){var t=pitchText(1);if(!t){$("pm").textContent="Escribí alguna parte primero.";return}var bl=new Blob(["MI PITCH · IDEANTES\n\n"+t+"\n"],{type:"text/plain"}),a=document.createElement("a");a.href=URL.createObjectURL(bl);a.download="mi-pitch.txt";document.body.appendChild(a);a.click();a.remove();$("pm").textContent="Pitch descargado."};
- if($("psh"))$("psh").onclick=function(){if(!pitchText()){$("pm").textContent="Escribí alguna parte primero.";return}fetch(SYNC_URL,{method:"POST",body:JSON.stringify({action:"pitch",code:U,p:PARTS.map(function(p,i){return pp(i)})})}).then(function(r){return r.json()}).then(function(r){$("pm").textContent=r&&r.ok?"Enviado a tu coach ✓":"No pudimos enviarlo. Probá de nuevo."}).catch(function(){$("pm").textContent="No pudimos enviarlo. Revisá tu conexión."})};
- refresh();if(pitchCount()===PARTS.length)$("pm").textContent=""}
-function ens(){var t=pitchText();if(!t)return;var o=document.createElement("div"),iv=null,rem=120,t0=0;o.className="ov";
- o.innerHTML='<div class="pnl" style="max-width:720px"><button class="lk" id="ex" type="button" style="float:right">Cerrar</button><span class="eb">Ensayo</span><h3 style="margin:4px 0 6px">Leelo en voz alta</h3><div class="tm" id="tm">2:00</div><div class="sh" style="margin:0 0 14px"><select id="tl" style="width:auto;margin:0"><option value="60">1 min</option><option value="120" selected>2 min</option><option value="180">3 min</option></select><button class="btn" id="ts" type="button">Empezar</button><button class="btn ghost" id="tf" type="button">Terminé</button></div><p class="quote" id="tx" style="white-space:pre-wrap;max-height:42vh;overflow:auto;margin:0"></p><p class="note" id="tn"></p></div>';
- document.body.appendChild(o);$("tx").textContent=t;
- function show(){$("tm").textContent=Math.floor(rem/60)+":"+("0"+rem%60).slice(-2);$("tm").className="tm"+(rem<=15&&iv?" low":"")}
- function stop(){if(iv){clearInterval(iv);iv=null}}
- function close(){stop();o.remove()}
- $("tl").onchange=function(){stop();rem=+$("tl").value;show();$("tn").textContent="";$("ts").textContent="Empezar"};
- $("ts").onclick=function(){stop();rem=+$("tl").value;t0=Date.now();$("tn").textContent="";$("ts").textContent="Reiniciar";show();iv=setInterval(function(){rem--;show();if(rem<=0){stop();$("tn").textContent="¡Tiempo! Si te pasaste, recortá una frase; si te sobró, sumá un ejemplo."}},1000)};
- $("tf").onclick=function(){if(!iv)return;var e=Math.round((Date.now()-t0)/1000);stop();$("tn").textContent="Tardaste "+Math.floor(e/60)+":"+("0"+e%60).slice(-2)+" de los "+Math.floor(+$("tl").value/60)+" minutos que tenías."};
- $("ex").onclick=close;o.onclick=function(e){if(e.target===o)close()}}
-function enter(){var c=$("pw").value.trim().toLowerCase(),bad="Ese código no coincide. Copialo completo, con el guion, o escribinos a informes@club-oratoria.com.";if(!c)return;
- if(SYNC_URL){$("err").textContent="Verificando…";U=c;api("action=login&code="+eu(c)).then(function(r){if(r&&r.ok){ALUMNAS[c]=r.name||"";sv("ide-code",c);applyDone(r.done||[]);start(c)}else{U="";$("err").textContent=bad}}).catch(function(){U="";$("err").textContent="No pudimos conectar. Revisá tu conexión y probá de nuevo."});return}
- if(ALUMNAS.hasOwnProperty(c)){sv("ide-code",c);start(c)}else $("err").textContent=bad}
-function start(c){U=c;flush();flushBit();upd();$("login").style.display="none";$("app").style.display="block";home()}
-$("go").onclick=enter;$("pw").onkeydown=function(e){if(e.key==="Enter")enter()};
-$("out").onclick=function(){sv("ide-code","");location.reload()};
-$("hh").onclick=function(){home()};$("hb").onclick=function(){bit()};$("hp").onclick=function(){pitch()};
-var sc=ld("ide-code");if(sc&&(SYNC_URL||ALUMNAS.hasOwnProperty(sc))){start(sc);if(SYNC_URL)api("action=login&code="+eu(sc)).then(function(r){if(r&&r.ok){ALUMNAS[sc]=r.name||"";applyDone(r.done||[]);if(!inEnc)home()}}).catch(function(){})}
-function emb(u){var m;if(m=u.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:.*&)?v=|shorts\/|embed\/))([\w-]{11})/))return"https://www.youtube-nocookie.com/embed/"+m[1]+"?rel=0&modestbranding=1";if(m=u.match(/vimeo\.com\/(?:video\/)?(\d+)/))return"https://player.vimeo.com/video/"+m[1];return u}
-function ti(t){var x=t.indexOf(":");return x>0?t.slice(0,x+1)+' <em class="ac">'+t.slice(x+1).trim()+'</em>':t}
-function mp(m){var q=m.t.split(": ");return[q[0],q.slice(1).join(": ")||m.t]}
-function skillsHTML(){var sk=all().filter(function(x){return ld("d"+id(x[0],x[1]))==="1"}).map(function(x){return MONTHS[x[0]].c[x[1]].h}).filter(Boolean);if(!sk.length)return"";return'<section class="mo"><span class="eb">Lo que ya sabés hacer</span><h3>Mis habilidades</h3><div>'+sk.map(function(t){return'<span class="chip">'+t+'</span>'}).join("")+'</div></section>'}
-function badge(k){return'<span class="bd'+(k==="asincrónico"?" a":"")+'">'+(k==="sincrónico"?"En vivo":"A tu ritmo")+'</span>'}
-function home(nb,sk){inEnc=false;if(!nb||!nb.k)nb=null;if(typeof sk!=="string")sk="";
-  var a=all(),done=a.filter(function(x){return ld("d"+id(x[0],x[1]))==="1"}).length,nx=a.filter(function(x){return ld("d"+id(x[0],x[1]))!=="1"})[0],h="";
-  if(nx){var c=MONTHS[nx[0]].c[nx[1]];
-    h+='<div class="hero"><span class="eb">'+(done?"Tu próximo paso":"Empezá por acá")+'</span><h2>'+ti(c.n)+'</h2><div>'+badge(c.k)+' <span class="mu">'+(c.d||"Fecha a confirmar")+'</span></div><div class="pg"><i style="width:'+Math.round(done/a.length*100)+'%"></i></div><p class="mu" style="margin:0 0 16px">'+done+' de '+a.length+' encuentros completados</p><button class="btn" data-go="'+nx[0]+'-'+nx[1]+'" type="button">Ir al encuentro</button></div>'}
-  else h+='<div class="hero"><h2>¡Completaste el programa!</h2><p class="mu">Gracias por animarte a tomar la palabra.</p></div>';
-  if(nb)h='<div class="hero" style="margin-bottom:16px;border-color:var(--ye);text-align:center"><div class="pop">'+pinSVG(nb,{u:"n"})+'</div><h2>¡Ganaste un pin!</h2><p class="mu" style="margin:0 0 14px">'+nb.t+'</p><button class="btn" data-bd="'+nb.k+'" type="button">Ver y compartir</button></div>'+h;
-  else if(sk)h='<div class="hero" style="margin-bottom:16px;border-color:var(--ye)"><span class="eb" style="color:var(--ye)">Habilidad ganada</span><h2 style="font-size:clamp(1.6rem,5vw,2.2rem)">'+sk+'</h2></div>'+h;
-  h+=pitchCard();
-  var bl=BG(),ea=bl.filter(got).length;
-  h+='<section class="mo"><h3>Mi colección de pines</h3><p class="mu">'+ea+' de '+bl.length+' conseguidos. Cada encuentro que completás te acerca al siguiente.</p><div class="pins">'+bl.map(function(b){var g=got(b),n=left(b);return'<button class="pin'+(g?'':' lock')+'" '+(g?'data-bd="'+b.k+'"':'disabled')+' type="button" aria-label="'+b.t+'">'+pinSVG(b,{lock:!g,u:"h"})+'<span class="hb">'+b.h+'</span><small>'+(g?"Compartir":(n===1?"Te falta 1":"Te faltan "+n))+'</small></button>'}).join("")+'</div></section>';
-  h+=skillsHTML();
-  MONTHS.forEach(function(m,i){var d=m.c.filter(function(c,j){return ld("d"+id(i,j))==="1"}).length;
-    var q=mp(m);h+='<section class="mo"><span class="eb">'+q[0]+'</span><h3>'+q[1]+'</h3><p class="mu">'+m.o+'</p>';
-    m.c.forEach(function(c,j){var s=ld("d"+id(i,j))==="1"?"mg":(nx&&nx[0]===i&&nx[1]===j?"ye":"");
-      h+='<button class="row" data-go="'+i+'-'+j+'" type="button"><i class="w '+s+'"></i><div>'+c.n+'<small>'+(c.d||"Fecha a confirmar")+'</small></div>'+badge(c.k)+'</button>'});
-    h+='<p class="note" style="margin-top:10px">'+d+' de '+m.c.length+' completados</p></section>'});
-  if(!canStore)h='<div class="warn">⚠ Este navegador no permite guardar tu progreso (puede ser una vista previa o el modo privado). Abrí la academia desde la web, en una pestaña normal, para que tus pines no se pierdan.</div>'+h;
-  $("main").innerHTML=h;bind();window.scrollTo(0,0);if(nb)confetti()}
-function bind(){document.querySelectorAll("[data-pitch]").forEach(function(b){b.onclick=function(){pitch()}});document.querySelectorAll("[data-bd]").forEach(function(b){b.onclick=function(){openB(b.dataset.bd)}});document.querySelectorAll("[data-go]").forEach(function(b){b.onclick=function(){var p=b.dataset.go.split("-");enc(+p[0],+p[1])}})}
-function sec(n,t,time,body){return'<section class="blk"><div class="hd"><span class="num">'+n+'</span><h3>'+t+'</h3>'+(time?'<small>'+time+'</small>':'')+'</div>'+body+'</section>'}
-function enc(i,j){inEnc=true;
-  var m=MONTHS[i],c=m.c[j],k=id(i,j),n=0,h='',a=all(),pos=a.findIndex(function(x){return x[0]===i&&x[1]===j});
-  h+='<button class="lk back" id="bk" type="button">← Volver al inicio</button><div class="top"><span class="eb">'+m.t.replace(": "," · ")+' · Encuentro '+(pos+1)+' de '+a.length+'</span><h1>'+ti(c.n)+'</h1><div>'+badge(c.k)+' <span class="mu">'+(c.d||"Fecha a confirmar")+'</span></div><p class="mu g">'+(c.g||"")+'</p>'+(c.h?'<div class="hab"><span class="eb">Habilidad que ganás</span><p>'+c.h+'</p></div>':'')+'</div>';
-  if(c.k==="sincrónico")h+='<section class="blk"><div class="hd"><span class="w ye"></span><h3>Encuentro en vivo</h3></div><p style="margin:0 0 12px">'+(c.d||"La fecha se confirma pronto")+'. Después del encuentro vas a encontrar la grabación acá.</p><a class="btn'+(MEET_URL?'':' off')+'" href="'+(MEET_URL||'#')+'" target="_blank" rel="noopener">Unirme</a></section>';
-  if(c.v)h+=sec(++n,"Mirá","",'<div class="stage"><iframe src="'+emb(c.v)+(c.sub?"&cc_load_policy=1&cc_lang_pref=es&hl=es":"")+'" allow="fullscreen; picture-in-picture" allowfullscreen title="'+c.n+'"></iframe></div>');
-  if(c.dis){h+=sec(++n,"Reflexioná","~10 min",'<p class="mu" style="margin-top:0">Tomá algunos de inspiración, no hace falta responder todos.</p><ul>'+c.dis.slice(0,3).map(function(x){return"<li>"+x+"</li>"}).join("")+'</ul><div id="mr" hidden><ul style="margin-top:0">'+c.dis.slice(3).map(function(x){return"<li>"+x+"</li>"}).join("")+'</ul></div><button class="more" id="mb" type="button">Ver más preguntas</button>')}
-  if(c.ex)h+=sec(++n,"Mirá un ejemplo","~5 min",'<p style="margin-top:0"><b>'+c.ex.t+'</b></p><p class="quote">'+c.ex.txt+'</p>');
-  if(c.loc){var lb='',lk=function(e){return e.u?'<a href="'+e.u+'" target="_blank" rel="noopener">'+e.f+'</a>':(e.f||"")};
-    (c.loc.ej||[]).forEach(function(e){lb+='<div class="cs"><p class="ct">'+e.t+'</p><p>'+e.x+'</p><p class="note">'+lk(e)+'</p></div>'});
-    (c.loc.dato||[]).forEach(function(e){lb+='<div class="ds"><span class="bn">'+e.n+'</span><div><p>'+e.x+'</p><p class="note">Fuente: '+lk(e)+'</p></div></div>'});
-    h+=sec(++n,"Ejemplos y datos de acá","",lb)}
-  if(c.pr){var b='<p style="margin-top:0">'+c.pr.i+'</p>';
-    (c.pr.f||[]).forEach(function(f,x){b+='<label class="f" for="t'+x+'">'+f+'</label><textarea id="t'+x+'" data-k="f'+k+'-'+x+'"></textarea>'});
-    (c.pr.c||[]).forEach(function(f,x){b+='<label class="ck"><input type="checkbox" data-c="c'+k+'-'+x+'"><span>'+f+'</span></label>'});
-    b+='<p style="margin:16px 0 0"><button class="btn ghost" id="sp" type="button">Guardar mi práctica</button> <span class="note" id="sps"></span></p>'+(c.pr.f?'<p class="note">Se guarda en este dispositivo. Para que tu coach la vea, pasala a tu entrega.</p>':'');
-    if(MURAL_URL&&i===0&&j===0)b+='<p><a class="btn ghost" href="'+MURAL_URL+'" target="_blank" rel="noopener">Abrir el mural</a></p>';
-    h+=sec(++n,"Practicá","~20 min",b);
-    h+=sec(++n,"Entregá","",'<p style="margin-top:0">Subí tu práctica a tu espacio personal y tu coach te deja su devolución ahí.</p><a class="btn'+(ENTREGA_URL?'':' off')+'" href="'+(ENTREGA_URL||'#')+'" target="_blank" rel="noopener">Ir a mi espacio de entregas</a>'+(ENTREGA_URL?'':'<p class="note">Tu coach te comparte este link al empezar.</p>'))}
-  if(c.ref)h+=sec(++n,"Para seguir","",'<ul>'+c.ref.map(function(r){return'<li>'+(r.u?'<a href="'+r.u+'" target="_blank" rel="noopener">'+r.n+'</a>':'<b>'+r.n+'</b>')+(r.x?': '+r.x:'')+'</li>'}).join("")+'</ul>');
-  if(c.f||c.p)h+=sec(++n,"Descargá","",(c.f?'<a class="btn" href="'+c.f+'" download>Presentación (pptx)</a> ':'')+(c.p?'<a class="btn ghost" href="'+c.p+'" download>PDF</a>':''));
-  var nxt=a[pos+1],dn=ld("d"+k)==="1";
-  h+='<div class="nav"><button class="btn" id="dn" type="button">'+(dn?"Completado ✓ (deshacer)":"Ya di este paso")+'</button><button class="btn ghost" id="bt" type="button">Anotar en mi bitácora</button>'+(c.pitch?'<button class="btn ghost" id="ptb" type="button">Trabajar en mi pitch</button>':'')+(nxt?'<button class="btn ghost" id="nx" type="button">Siguiente encuentro</button>':'')+'</div>';
-  $("main").innerHTML=h;window.scrollTo(0,0);
-  $("bk").onclick=function(){home()};
-  if($("mb"))$("mb").onclick=function(){$("mr").hidden=false;$("mb").style.display="none"};
-  document.querySelectorAll("[data-k]").forEach(function(t){t.value=ld(t.dataset.k);t.oninput=function(){sv(t.dataset.k,t.value)}});
-  document.querySelectorAll("[data-c]").forEach(function(t){t.checked=ld(t.dataset.c)==="1";t.onchange=function(){sv(t.dataset.c,t.checked?"1":"")}});
-  $("dn").onclick=function(){var bf=BG().filter(got).map(function(b){return b.k});sv("d"+k,dn?"":"1");sync(k,dn?0:1,c.n);var nw=BG().filter(function(b){return got(b)&&bf.indexOf(b.k)<0});home(nw[nw.length-1],dn?"":c.h)};
-  if($("nx"))$("nx").onclick=function(){enc(nxt[0],nxt[1])};$("bt").onclick=function(){bit(k)};if($("ptb"))$("ptb").onclick=function(){pitch()};
-  if($("sp"))$("sp").onclick=function(){var ok=true;document.querySelectorAll("[data-k]").forEach(function(t){ok=chk(t.dataset.k,t.value)&&ok});document.querySelectorAll("[data-c]").forEach(function(t){ok=chk(t.dataset.c,t.checked?"1":"")&&ok});tick($("sps"),ok);upd()}}
-</script>
-</body>
-</html>
+ var fs=b.q.length>20?92:124,ws=b.q.toUpperCase().split(" "),ln=[],l="";x.font=fs+"px "+HEAD;ws.forEach(function
