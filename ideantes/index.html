@@ -1,23 +1,3 @@
-Aquí tenés el código corregido resolviendo los tres puntos clave:
-
-1. **Bug de sesión guardada (`home()` en blanco al volver a entrar)**:
-* **Por qué pasaba:** El navegador ejecutaba `bootAutoLogin()` inmediatamente cuando el DOM todavía no había terminado de parsear `#voxy-splash` o al restaurar desde caché (`bfcache`), y además si `U` quedaba desincronizado o faltaba limpiar el splash, la vista quedaba oculta o vacía.
-* **Solución:** Se asegura que `bootAutoLogin()` corra tanto al cargar como en `DOMContentLoaded` y `pageshow` (incluyendo `e.persisted` del historial del navegador), forzando `hideSplash()`, mostrando `#app`, ocultando `#login` y ejecutando `home()` de forma garantizada si `localStorage` tiene `ide-code`.
-
-
-2. **Menú superior compacto en desplegable (en desktop y celular)**:
-* Como se ve en la captura, tener todos los ítems en fila ocupaba demasiado ancho. Ahora la barra superior muestra solo **Inicio** y un botón desplegable **Secciones ▾** (que indica además en qué sección estás) tanto en computadora como en celular, liberando la barra por completo.
-
-
-3. **Voces y audios reales (sin pitidos artificiales en trabalenguas ni lectura)**:
-* **Eliminados los pitidos artificiales** en los trabalenguas y en la curva de entonación de lectura.
-* **Selector inteligente de voz femenina natural en español / Argentina (`es-AR`)**: Prioriza voces neurales/naturales femeninas en español argentino o latinoamericano (como *Microsoft Elena Online (Natural)*, *Google español*, *Paulina*, *Sabina*, *Mónica* o voces femeninas `es-AR` disponibles en el sistema) con cadencia pausada (`rate: 0.94`) y pausas reales entre signos de puntuación (`...`, `.`, `¿?`, `¡!`). Además, si querés enlazar un audio propio grabado por vos (`.mp3` / `.ogg`), dejé preparado el soporte directo (`audioUrl`) en cada ejercicio.
-
-
-
-Copiá y reemplazá tu archivo HTML completo con este código:
-
-```html
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -1339,5 +1319,3 @@ function enc(i,j){inEnc=true;setNav("enc");clearGymTimers();
 </script>
 </body>
 </html>
-
-```
