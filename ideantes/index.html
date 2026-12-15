@@ -1,22 +1,3 @@
-Aquí tenés las tres correcciones aplicadas directamente en tu código:
-
-1. **Sin tirones hacia arriba al tocar botones**:
-* **Por qué pasaba:** El `html` tenía `scroll-behavior: smooth` junto con llamadas a `window.scrollTo(0, 0)` y re-renderizados completos (`gym()`, `bit()`, `home()`) que provocaban un salto animado brusco cada vez que marcabas algo o tocabas un botón abajo.
-* **Solución:** Se quitó `scroll-behavior: smooth` global, se añadió `overflow-anchor: none` y las acciones internas (como marcar un ejercicio del Gym de voz, guardar una entrada de bitácora o cambiar de mes) ahora **conservan la posición exacta de tu scroll** (`keepScroll`) sin tironear hacia arriba. Solo sube de forma instantánea cuando navegás de una pantalla principal a otra.
-
-
-2. **Voxy completamente visible en la barra lateral**:
-* Como se veía en la captura, la tarjeta de Voxy quedaba cortada abajo porque la sidebar tenía `height: 100vh` sin margen inferior suficiente ni compactación vertical. Ahora la tarjeta tiene `flex-shrink: 0`, paddings ajustados y espacio libre inferior para verse entera en cualquier altura de pantalla.
-
-
-3. **Nuevo ícono para "Mujer latina"**:
-* Se reemplazó el símbolo `♀` por un ícono editorial elegante (`✦` / megáfono o estrella de voz `✺`) mucho más acorde con la estética creativa y editorial de la barra lateral.
-
-
-
-Copiá y reemplazá tu archivo HTML completo con este código:
-
-```html
 <!DOCTYPE html>
 <html lang="es">
 <head>
