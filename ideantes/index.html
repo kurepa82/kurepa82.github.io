@@ -1,3 +1,22 @@
+Aquí tenés las tres correcciones aplicadas directamente en tu código:
+
+1. **Sin tirones hacia arriba al tocar botones**:
+* **Por qué pasaba:** El `html` tenía `scroll-behavior: smooth` junto con llamadas a `window.scrollTo(0, 0)` y re-renderizados completos (`gym()`, `bit()`, `home()`) que provocaban un salto animado brusco cada vez que marcabas algo o tocabas un botón abajo.
+* **Solución:** Se quitó `scroll-behavior: smooth` global, se añadió `overflow-anchor: none` y las acciones internas (como marcar un ejercicio del Gym de voz, guardar una entrada de bitácora o cambiar de mes) ahora **conservan la posición exacta de tu scroll** (`keepScroll`) sin tironear hacia arriba. Solo sube de forma instantánea cuando navegás de una pantalla principal a otra.
+
+
+2. **Voxy completamente visible en la barra lateral**:
+* Como se veía en la captura, la tarjeta de Voxy quedaba cortada abajo porque la sidebar tenía `height: 100vh` sin margen inferior suficiente ni compactación vertical. Ahora la tarjeta tiene `flex-shrink: 0`, paddings ajustados y espacio libre inferior para verse entera en cualquier altura de pantalla.
+
+
+3. **Nuevo ícono para "Mujer latina"**:
+* Se reemplazó el símbolo `♀` por un ícono editorial elegante (`✦` / megáfono o estrella de voz `✺`) mucho más acorde con la estética creativa y editorial de la barra lateral.
+
+
+
+Copiá y reemplazá tu archivo HTML completo con este código:
+
+```html
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -12,7 +31,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Fraunces:ital,wght@0,600;1,600&family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{
-  /* === MODO CLARO CREATIVO (Por defecto, inspirado en tu referencia) === */
+  /* === MODO CLARO CREATIVO (Por defecto) === */
   --side-bg:#160D27;
   --side-tx:#F6F2FA;
   --side-mu:#B4A5CC;
@@ -34,7 +53,7 @@
   --ui:Poppins,Inter,system-ui,-apple-system,"Segoe UI",Arial,sans-serif
 }
 
-/* === MODO OSCURO OPCIONAL (Si la alumna prefiere modo noche) === */
+/* === MODO OSCURO OPCIONAL === */
 body.dark-mode{
   --side-bg:#110A1D;
   --side-tx:#F5F1FA;
@@ -55,8 +74,7 @@ body.dark-mode{
 }
 
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:24px}
-html,body{margin:0;background:var(--canvas);color:var(--tx);font-family:var(--ui);font-size:15px;line-height:1.6;font-weight:400;-webkit-font-smoothing:antialiased}
+html,body{margin:0;background:var(--canvas);color:var(--tx);font-family:var(--ui);font-size:15px;line-height:1.6;font-weight:400;-webkit-font-smoothing:antialiased;overflow-anchor:none}
 button,textarea,select,input{font:inherit}button{cursor:pointer}
 :focus-visible{outline:2px solid var(--pri);outline-offset:2px}
 .mu{color:var(--mu)}
@@ -98,39 +116,39 @@ textarea{min-height:92px;resize:vertical}
 #app{display:none;min-height:100vh}
 .app-shell{display:grid;grid-template-columns:256px 1fr;min-height:100vh}
 
-/* Sidebar Izquierda (Estilo referencia: oscura, ordenada, con perfil arriba y Voxy abajo) */
-.sidebar{background:var(--side-bg);color:var(--side-tx);padding:24px 18px;display:flex;flex-direction:column;justify-content:space-between;gap:20px;position:sticky;top:0;height:100vh;overflow-y:auto;border-right:1px solid rgba(255,255,255,.06);z-index:40}
-.side-top{display:flex;flex-direction:column;gap:20px}
+/* Sidebar Izquierda (Compacta y completa sin recortar a Voxy) */
+.sidebar{background:var(--side-bg);color:var(--side-tx);padding:18px 16px 20px;display:flex;flex-direction:column;justify-content:space-between;gap:14px;position:sticky;top:0;height:100vh;overflow-y:auto;border-right:1px solid rgba(255,255,255,.06);z-index:40}
+.side-top{display:flex;flex-direction:column;gap:14px}
 .side-brand{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 6px}
-.brand-main{display:inline-flex;align-items:center;gap:8px;text-decoration:none;color:var(--side-tx);font-family:var(--brand);font-size:1.05rem}
-.brand-tag{font-size:.72rem;background:linear-gradient(90deg,#C084FC,#F472B6);-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
+.brand-main{display:inline-flex;align-items:center;gap:8px;text-decoration:none;color:var(--side-tx);font-family:var(--brand);font-size:1.02rem}
+.brand-tag{font-size:.7rem;background:linear-gradient(90deg,#C084FC,#F472B6);-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
 
 /* Perfil de Alumna en Sidebar */
-.side-profile{display:flex;align-items:center;gap:12px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:18px;padding:12px;text-align:left;color:var(--side-tx);width:100%;transition:background .2s,border-color .2s}
+.side-profile{display:flex;align-items:center;gap:11px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:10px 11px;text-align:left;color:var(--side-tx);width:100%;transition:background .2s,border-color .2s}
 .side-profile:hover{background:rgba(255,255,255,.09);border-color:rgba(192,132,252,.4)}
-.user-av{width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,#8B3DFF,#D946EF);display:grid;place-items:center;font-size:1.05rem;font-weight:600;color:#fff;flex-shrink:0;overflow:hidden}
+.user-av{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,#8B3DFF,#D946EF);display:grid;place-items:center;font-size:1rem;font-weight:600;color:#fff;flex-shrink:0;overflow:hidden}
 .user-av img{width:100%;height:100%;object-fit:cover;display:block}
 .side-prof-txt{min-width:0;flex:1}
-.side-prof-lbl{display:block;font-size:.68rem;color:var(--side-mu);letter-spacing:.04em}
-.side-prof-name{display:block;font-size:.92rem;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.side-prof-lbl{display:block;font-size:.66rem;color:var(--side-mu);letter-spacing:.03em}
+.side-prof-name{display:block;font-size:.89rem;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
 /* Navegación vertical limpia */
-.side-group-lbl{font-size:.67rem;text-transform:uppercase;letter-spacing:.14em;color:var(--side-mu);padding:0 10px;margin:4px 0 6px;opacity:.75}
-.side-nav{display:flex;flex-direction:column;gap:4px}
-.nav-item{display:flex;align-items:center;gap:11px;background:transparent;border:0;color:var(--side-mu);border-radius:14px;padding:10px 12px;font-size:.87rem;font-weight:400;text-align:left;width:100%;transition:all .18s}
+.side-group-lbl{font-size:.64rem;text-transform:uppercase;letter-spacing:.14em;color:var(--side-mu);padding:0 10px;margin:2px 0 4px;opacity:.75}
+.side-nav{display:flex;flex-direction:column;gap:2px}
+.nav-item{display:flex;align-items:center;gap:10px;background:transparent;border:0;color:var(--side-mu);border-radius:12px;padding:8px 11px;font-size:.85rem;font-weight:400;text-align:left;width:100%;transition:all .18s}
 .nav-item:hover{color:#fff;background:rgba(255,255,255,.06)}
 .nav-item.active-tab{background:linear-gradient(135deg,rgba(139,61,255,.28),rgba(217,70,239,.22));color:#fff;font-weight:500;box-shadow:inset 0 0 0 1px rgba(192,132,252,.35)}
-.nav-ic{width:20px;text-align:center;font-size:.98rem;opacity:.9}
+.nav-ic{width:18px;text-align:center;font-size:.94rem;opacity:.9;flex-shrink:0}
 
-/* Tarjeta inferior de Voxy en Sidebar (como el mini-player creativo de tu referencia) */
-.side-voxy-card{background:linear-gradient(145deg,#7C3AED,#C026D3);border-radius:20px;padding:14px;color:#fff;position:relative;overflow:hidden;box-shadow:0 14px 28px -10px rgba(124,58,237,.55)}
-.side-voxy-top{display:flex;align-items:center;gap:10px;margin-bottom:8px}
-.side-voxy-top img{width:40px;height:40px;object-fit:contain;filter:drop-shadow(0 4px 10px rgba(0,0,0,.25));animation:voxyFloat 3.4s ease-in-out infinite}
-.side-voxy-top b{display:block;font-size:.82rem;font-weight:600}
-.side-voxy-top span{font-size:.7rem;opacity:.85}
-.side-voxy-msg{margin:0 0 10px;font-size:.8rem;line-height:1.42;opacity:.95}
-.side-voxy-btn{width:100%;background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.3);color:#fff;border-radius:999px;padding:6px 10px;font-size:.75rem;font-weight:500;transition:background .2s}
-.side-voxy-btn:hover{background:rgba(255,255,255,.3)}
+/* Tarjeta inferior de Voxy en Sidebar (siempre visible y entera) */
+.side-voxy-card{background:linear-gradient(145deg,#7C3AED,#C026D3);border-radius:18px;padding:12px 13px;color:#fff;flex-shrink:0;box-shadow:0 12px 24px -10px rgba(124,58,237,.55)}
+.side-voxy-top{display:flex;align-items:center;gap:9px;margin-bottom:6px}
+.side-voxy-top img{width:34px;height:34px;object-fit:contain;filter:drop-shadow(0 4px 8px rgba(0,0,0,.22));animation:voxyFloat 3.4s ease-in-out infinite;flex-shrink:0}
+.side-voxy-top b{display:block;font-size:.8rem;font-weight:600;line-height:1.2}
+.side-voxy-top span{font-size:.68rem;opacity:.85}
+.side-voxy-msg{margin:0 0 8px;font-size:.77rem;line-height:1.38;opacity:.96}
+.side-voxy-btn{width:100%;background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.32);color:#fff;border-radius:999px;padding:5px 10px;font-size:.73rem;font-weight:500;transition:background .2s}
+.side-voxy-btn:hover{background:rgba(255,255,255,.32)}
 
 /* === Área de Contenido Principal === */
 .workspace{min-width:0;display:flex;flex-direction:column}
@@ -148,7 +166,7 @@ h1,h2,h3{font-family:var(--disp);font-weight:500;letter-spacing:-.005em}
 em.ac{font-style:italic;color:var(--pri);font-weight:500}
 .eb{display:block;font:600 .68rem/1.3 var(--ui);letter-spacing:.12em;text-transform:uppercase;color:var(--pri)}
 
-/* Banner Hero Violeta-Lavanda (Protagonista limpio) */
+/* Banner Hero Violeta-Lavanda */
 .hero{background:var(--hero-grad);color:#fff;border-radius:26px;padding:26px 28px;box-shadow:0 18px 40px -16px rgba(124,58,237,.45);position:relative;overflow:hidden}
 .hero .eb{color:rgba(255,255,255,.85)}
 .hero h2{font-size:clamp(1.4rem,2.6vw,1.78rem);line-height:1.2;font-weight:500;margin:6px 0 8px;color:#fff}
@@ -158,15 +176,15 @@ em.ac{font-style:italic;color:var(--pri);font-weight:500}
 .hero-date{font-size:.88rem;opacity:.92;margin:0 0 18px}
 .hero-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 
-/* Dashboard Grid 2 Columnas (Centro creativo + Barra derecha de progreso/pines) */
+/* Dashboard Grid 2 Columnas */
 .dash-grid{display:grid;grid-template-columns:1.55fr 1fr;gap:24px;align-items:start}
 .dash-col{display:flex;flex-direction:column;gap:22px;min-width:0}
 
-/* Tarjetas blancas/limpias con elevación suave */
+/* Tarjetas blancas/limpias */
 .mo,.blk{background:var(--card);border:1px solid var(--edge);border-radius:24px;padding:22px 24px;box-shadow:var(--shadow)}
 .pnl{background:var(--card);border:1px solid var(--edge-strong);border-radius:24px;padding:24px;box-shadow:0 24px 60px -15px rgba(20,10,40,.35);width:100%;max-width:540px;max-height:94vh;overflow:auto;color:var(--tx)}
 
-/* Tarjetas visuales rápidas tipo "Playlist creativa" de la referencia */
+/* 3 Tarjetas de Taller Creativo */
 .quick-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
 .q-card{border:0;border-radius:20px;padding:16px 14px;text-align:left;color:#fff;display:flex;flex-direction:column;justify-content:space-between;min-height:112px;transition:transform .2s,box-shadow .2s;position:relative;overflow:hidden}
 .q-card:hover{transform:translateY(-2px);box-shadow:0 12px 24px -8px rgba(100,40,180,.35)}
@@ -201,7 +219,7 @@ em.ac{font-style:italic;color:var(--pri);font-weight:500}
 .c-cal{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:50%;background:var(--card-alt);color:var(--pri);text-decoration:none;font-size:.84rem;flex-shrink:0;transition:all .18s}
 .c-cal:hover{background:var(--pri);color:#fff}
 
-/* Tarjeta oscura contrastante a la derecha (como el reproductor derecho de tu referencia) */
+/* Tarjeta oscura contrastante a la derecha */
 .pitch-dark-card{background:var(--side-bg);color:#F6F2FA;border-radius:24px;padding:22px 24px;box-shadow:0 18px 38px -16px rgba(22,13,39,.45)}
 .pitch-dark-card .eb{color:#D8B4FE}
 .pitch-dark-card h3{color:#fff;margin:4px 0 6px;font-size:1.22rem}
@@ -245,7 +263,7 @@ label.f{display:block;margin-top:14px;font-weight:500;font-size:.9rem}label.f sp
 .cf{position:fixed;top:-14px;width:8px;height:14px;z-index:20;pointer-events:none;animation:fall 1.9s ease-in forwards}
 @keyframes pop{from{transform:scale(.3) rotate(-12deg);opacity:0}to{transform:none;opacity:1}}
 @keyframes fall{to{top:105vh;opacity:.9}}
-@keyframes voxyFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes voxyFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
 @media(prefers-reduced-motion:reduce){.pop,.cf,.side-voxy-top img{animation:none}.pin svg{transition:none}}
 .ov{position:fixed;inset:0;background:rgba(15,8,28,.65);backdrop-filter:blur(6px);display:grid;place-items:center;padding:16px;z-index:90;overflow:auto}
 .pnl canvas{width:100%;height:auto;border-radius:12px;display:block}
@@ -334,7 +352,7 @@ body.dark-mode .mk-tono{color:#5EEAD4}
 .splash-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#C084FC,#F472B6);animation:splashLoad 2s ease-out forwards}
 @keyframes splashLoad{to{width:100%}}
 
-/* === Responsive (Tablet y Celular: Sidebar se vuelve drawer desplegable) === */
+/* === Responsive === */
 .side-backdrop{display:none;position:fixed;inset:0;background:rgba(10,5,20,.55);z-index:35}
 .side-backdrop.open{display:block}
 @media(max-width:960px){
@@ -385,7 +403,7 @@ body.dark-mode .mk-tono{color:#5EEAD4}
       <div class="side-top">
         <div class="side-brand">
           <a class="brand-main" href="https://www.club-oratoria.com" title="Ir a Club Oratoria">
-            <svg width="34" height="22" style="color:#fff" aria-hidden="true"><use href="#co"/></svg>
+            <svg width="32" height="21" style="color:#fff" aria-hidden="true"><use href="#co"/></svg>
             <span>Club Oratoria</span>
           </a>
           <span class="brand-tag">Ideantes</span>
@@ -409,16 +427,16 @@ body.dark-mode .mk-tono{color:#5EEAD4}
             <button class="nav-item" id="hl" data-nav="lib" type="button"><span class="nav-ic">▤</span>Biblioteca</button>
           </nav>
 
-          <div class="side-group-lbl" style="margin-top:14px">Taller de voz</div>
+          <div class="side-group-lbl" style="margin-top:10px">Taller de voz</div>
           <nav class="side-nav">
             <button class="nav-item" id="hg" data-nav="gym" type="button"><span class="nav-ic">◎</span>Gym de voz</button>
             <button class="nav-item" id="hr" data-nav="read" type="button"><span class="nav-ic">❝</span>Lectura expresiva</button>
-            <button class="nav-item" id="hi" data-nav="inv" type="button"><span class="nav-ic">♀</span>Mujer latina</button>
+            <button class="nav-item" id="hi" data-nav="inv" type="button"><span class="nav-ic">✺</span>Mujer latina</button>
           </nav>
         </div>
       </div>
 
-      <!-- Tarjeta inferior de Voxy (estilo mini-card vibrante) -->
+      <!-- Tarjeta inferior de Voxy (siempre completa y visible) -->
       <div class="side-voxy-card">
         <div class="side-voxy-top">
           <img src="voxy.png" alt="Voxy">
@@ -432,7 +450,7 @@ body.dark-mode .mk-tono{color:#5EEAD4}
       </div>
     </aside>
 
-    <!-- LIENZO PRINCIPAL CLARO (CON OPCIÓN DE MODO OSCURO) -->
+    <!-- LIENZO PRINCIPAL CLARO -->
     <div class="workspace">
       <div class="topbar">
         <div class="topbar-left">
@@ -513,6 +531,13 @@ function ld(k){k=K(k);try{var v=localStorage.getItem(k);if(v!==null)return v}cat
 function sv(k,v){k=K(k);mem[k]=v;try{localStorage.setItem(k,v)}catch(e){canStore=false;upd()}}
 function id(i,j){return i+"-"+j}
 function all(){var a=[];MONTHS.forEach(function(m,i){m.c.forEach(function(c,j){a.push([i,j])})});return a}
+
+/* Helper para mantener posición de scroll exacta al actualizar vista interna */
+function keepScroll(fn){
+  var y=window.scrollY||window.pageYOffset||0;
+  fn();
+  window.scrollTo(0,y);
+}
 
 /* === Tema Claro (default) / Modo Oscuro === */
 function applyTheme(){
@@ -603,7 +628,7 @@ function openProfileModal(isFirstTime){
     SFX.save();
     refreshProfileHeader();
     o.remove();
-    if(!inEnc)home();
+    if(!inEnc)keepScroll(function(){home(null,"",true)});
   };
 }
 
@@ -1053,7 +1078,7 @@ function clearGymTimers(){
   Object.keys(gymIntervals).forEach(function(k){clearInterval(gymIntervals[k]);delete gymIntervals[k]});
   VOICE_ENGINE.stop();
 }
-function gym(){
+function gym(preserveScroll){
   inEnc=true;setNav("gym");clearGymTimers();
   var today=new Date().toISOString().slice(0,10);
   var doneToday=GYM_EX.filter(function(x){return ld("gym_"+today+"_"+x.id)==="1"}).length;
@@ -1088,9 +1113,10 @@ function gym(){
       +'</div></article>';
   }
 
-  $("main").innerHTML=h;window.scrollTo(0,0);
+  $("main").innerHTML=h;
+  if(!preserveScroll)window.scrollTo(0,0);
   $("bk").onclick=function(){clearGymTimers();home()};
-  $("gym-reset").onclick=function(){GYM_EX.forEach(function(x){sv("gym_"+today+"_"+x.id,"")});gym()};
+  $("gym-reset").onclick=function(){keepScroll(function(){GYM_EX.forEach(function(x){sv("gym_"+today+"_"+x.id,"")});gym(true)})};
 
   document.querySelectorAll("[data-demo]").forEach(function(b){
     b.onclick=function(){
@@ -1131,7 +1157,7 @@ function gym(){
           b.textContent="✓ ¡Listo!";
           sv("gym_"+today+"_"+gid,"1");
           SFX.save();
-          setTimeout(function(){gym()},600);
+          setTimeout(function(){keepScroll(function(){gym(true)})},600);
         }
       },1000);
     };
@@ -1142,7 +1168,7 @@ function gym(){
       var gid=b.dataset.gdone,k="gym_"+today+"_"+gid;
       sv(k,ld(k)==="1"?"":"1");
       SFX.save();
-      gym();
+      keepScroll(function(){gym(true)});
     };
   });
 }
@@ -1242,7 +1268,7 @@ function library(){
   $("bk").onclick=function(){home()};
 }
 
-function bit(pre){inEnc=true;setNav("bit");clearGymTimers();var L=ents().slice().reverse(),o='<option value="">Ninguno</option>';
+function bit(pre,preserveScroll){inEnc=true;setNav("bit");clearGymTimers();var L=ents().slice().reverse(),o='<option value="">Ninguno</option>';
  all().forEach(function(p){var k=id(p[0],p[1]);o+='<option value="'+k+'"'+(pre===k?" selected":"")+'>'+esc(MONTHS[p[0]].c[p[1]].n)+'</option>'});
  var h='<button class="btn ghost sm back" id="bk" type="button">← Volver al inicio</button><div class="top"><span class="eb">Mi bitácora</span><h1>Lo que voy <em class="ac">descubriendo</em></h1><p class="mu g">Anotá lo que aprendés, lo que te cuesta y tu próximo paso. Es tuya: vos decidís si compartir una entrada con tu coach.</p></div>'
  +'<section class="blk"><div class="hd"><span class="num">+</span><h3>Nueva entrada</h3></div><label class="f" for="be">Sobre qué encuentro<span>Opcional</span></label><select id="be">'+o+'</select><label class="f" for="ba">Lo que aprendí</label><textarea id="ba"></textarea><label class="f" for="bb">Lo que me costó</label><textarea id="bb"></textarea><label class="f" for="bc">Mi próximo paso será…</label><textarea id="bc"></textarea>'
@@ -1253,11 +1279,12 @@ function bit(pre){inEnc=true;setNav("bit");clearGymTimers();var L=ents().slice()
  L.forEach(function(en){h+='<article class="en"><div class="eh"><span class="eb">'+new Date(en.d).toLocaleDateString("es-AR",{day:"numeric",month:"long",year:"numeric"})+(en.e?' · '+esc(ttl(en.e)):'')+'</span><button class="btn ghost sm" data-del="'+en.i+'" type="button">Borrar</button></div>'
   +(en.a?'<p><b>Aprendí:</b> '+esc(en.a)+'</p>':'')+(en.b?'<p><b>Me costó:</b> '+esc(en.b)+'</p>':'')+(en.c?'<p><b>Mi próximo paso será:</b> '+esc(en.c)+'</p>':'')+(en.sh?'<p class="note">'+(en.ok?'Compartida con tu coach ✓':'Pendiente de enviar a tu coach')+'</p>':'')+'</article>'});
  h+='</section><section class="blk"><div class="hd"><span class="num">⤓</span><h3>Copia de seguridad</h3></div><p class="mu" style="margin-top:0">Descargá tu progreso y tu bitácora en un archivo. Si cambiás de dispositivo, cargalo acá y recuperás tus pines.</p><p><button class="btn ghost" id="bx" type="button">Descargar mi copia</button> <label class="btn ghost" for="bi" style="cursor:pointer">Cargar una copia</label><input id="bi" type="file" accept=".json,application/json" style="display:none"></p><p class="note" id="bn"></p></section>';
- $("main").innerHTML=h;window.scrollTo(0,0);
+ $("main").innerHTML=h;
+ if(!preserveScroll)window.scrollTo(0,0);
  $("bk").onclick=function(){home()};
  $("bg").onclick=function(){var a=$("ba").value.trim(),b=$("bb").value.trim(),c=$("bc").value.trim();if(!a&&!b&&!c){$("bm").textContent="Escribí algo en alguno de los campos.";return}
-  var en={i:Date.now(),d:new Date().toISOString(),e:$("be").value,a:a,b:b,c:c,sh:($("bs")&&$("bs").checked)?1:0,ok:0},L2=ents();L2.push(en);sv("bit",JSON.stringify(L2));if(en.sh)shareBit(en);bit(en.e)};
- document.querySelectorAll("[data-del]").forEach(function(b){b.onclick=function(){sv("bit",JSON.stringify(ents().filter(function(x){return String(x.i)!==b.dataset.del})));bit()}});
+  var en={i:Date.now(),d:new Date().toISOString(),e:$("be").value,a:a,b:b,c:c,sh:($("bs")&&$("bs").checked)?1:0,ok:0},L2=ents();L2.push(en);sv("bit",JSON.stringify(L2));if(en.sh)shareBit(en);keepScroll(function(){bit(en.e,true)})};
+ document.querySelectorAll("[data-del]").forEach(function(b){b.onclick=function(){sv("bit",JSON.stringify(ents().filter(function(x){return String(x.i)!==b.dataset.del})));keepScroll(function(){bit("",true)})}});
  $("bx").onclick=function(){var bl=new Blob([JSON.stringify({v:1,c:U,d:allKeys()})],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(bl);a.download="ideantes-"+U+".json";document.body.appendChild(a);a.click();a.remove();$("bn").textContent="Copia descargada."};
  $("bi").onchange=function(){var f=this.files[0];if(!f)return;var r=new FileReader();r.onload=function(){try{var j=JSON.parse(r.result);if(j&&j.d&&j.c===U){Object.keys(j.d).forEach(function(k){sv(k,j.d[k])});refreshProfileHeader();$("bn").textContent="Listo: recuperaste tu progreso y tu bitácora."}else $("bn").textContent="Ese archivo es de otra alumna o no es válido."}catch(e){$("bn").textContent="No pude leer el archivo."}};r.readAsText(f)}}
 
@@ -1409,7 +1436,7 @@ function ti(t){var x=t.indexOf(":");return x>0?t.slice(0,x+1)+' <em class="ac">'
 function badge(k){return'<span class="bd '+(k==="sincrónico"?"live":"async")+'">'+(k==="sincrónico"?"En vivo":"A tu ritmo")+'</span>'}
 
 var activeMonth=null;
-function home(nb,sk){
+function home(nb,sk,preserveScroll){
   inEnc=false;setNav("home");clearGymTimers();refreshProfileHeader();
   if(!nb||!nb.k)nb=null;if(typeof sk!=="string")sk="";
   var a=all(),done=a.filter(function(x){return ld("d"+id(x[0],x[1]))==="1"}).length,nx=a.filter(function(x){return ld("d"+id(x[0],x[1]))!=="1"})[0];
@@ -1421,12 +1448,10 @@ function home(nb,sk){
   if(nb)h+='<div class="mo" style="margin-bottom:20px;border-color:var(--pri);text-align:center"><div class="pop">'+pinSVG(nb,{u:"n"})+'</div><h2>¡Ganaste un pin!</h2><p class="mu" style="margin:0 0 14px">'+nb.t+'</p><button class="btn" data-bd="'+nb.k+'" type="button">Ver y compartir</button></div>';
   else if(sk)h+='<div class="mo" style="margin-bottom:20px;border-color:var(--pri)"><span class="eb">Habilidad ganada</span><h2 style="font-size:1.5rem;margin:4px 0 0">'+sk+'</h2></div>';
 
-  /* Prompt suave de personalización si todavía no cargó su nombre o foto */
   if(!nm || !av){
     h+='<div class="profile-bar"><p>✨ <b>Personalizá tu espacio:</b> ¿Cómo te gustaría que te llame y qué foto querés usar en tu perfil?</p><button type="button" class="btn ghost sm" id="ask-prof-btn">'+(nm?'Subir mi foto':'Elegir nombre y foto')+'</button></div>';
   }
 
-  /* Grid Principal: Izquierda (Banner Próxima Clase + 3 Tarjetas de Taller + Ruta del Mes) | Derecha (Pitch Oscuro + Progreso + Pines) */
   h+='<div class="dash-grid">';
 
   /* Columna Izquierda */
@@ -1438,7 +1463,7 @@ function home(nb,sk){
     h+='<section class="hero"><span class="eb">★ Programa completado</span><h2>¡Completaste los 12 encuentros!</h2><p style="margin:0;opacity:.92">Tu voz ya abrió puertas. Repasá cualquier clase o ensayá tu pitch.</p></section>';
   }
 
-  /* 3 Tarjetas de Taller Creativo (estilo playlists de tu referencia) */
+  /* 3 Tarjetas de Taller Creativo */
   h+='<div class="quick-cards">'
     +'<button type="button" class="q-card q1" data-gym><span>⏱ 4 min 30 s</span><b>Gym de voz</b></button>'
     +'<button type="button" class="q-card q2" data-read><span>Puntuación y ritmo</span><b>Lectura expresiva</b></button>'
@@ -1457,23 +1482,21 @@ function home(nb,sk){
 
   /* Columna Derecha */
   h+='<div class="dash-col">';
-  /* KPIs limpios */
   h+='<section class="mo" style="padding:16px 18px"><div class="kpi-strip"><div class="kpi-box"><b>'+done+'/'+a.length+'</b><span>Clases</span></div><div class="kpi-box"><b>'+ea+'/'+bl.length+'</b><span>Pines</span></div><div class="kpi-box"><b>'+pn+'/'+ptot+'</b><span>Pitch</span></div></div></section>';
 
-  /* Tarjeta oscura contrastante para Mi Pitch (estilo tarjeta derecha de tu referencia) */
   h+='<section class="pitch-dark-card"><span class="eb">Herramienta central</span><h3>Mi pitch</h3><p class="note" style="margin:0">'+pn+' de '+ptot+' partes listas'+(pn?' · ~'+tmf(pitchWords())+' hablado':'')+'</p><div class="pg"><i style="width:'+Math.round(pn/ptot*100)+'%"></i></div><button class="btn white" style="width:100%;margin-top:12px" data-pitch type="button">'+(pn?"Seguir armando mi pitch":"Empezar mi pitch")+'</button></section>';
 
-  /* Pines */
   h+='<section class="mo"><div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px"><h3 style="font-size:1.15rem;margin:0">Mis pines</h3><span class="note" style="margin:0">'+ea+' de '+bl.length+'</span></div><div class="pins-mini">'+bl.slice(0,4).map(function(b){var g=got(b);return'<button class="pin-m'+(g?'':' lock')+'" '+(g?'data-bd="'+b.k+'"':'data-allpins')+' type="button" title="'+b.t+'">'+pinSVG(b,{lock:!g,u:"mini",nolabel:1})+'</button>'}).join("")+'</div><button class="btn ghost sm" style="width:100%" data-allpins type="button">Ver colección completa</button></section>';
 
-  /* Reset general discreto */
   h+='<div style="text-align:center"><button type="button" id="reset-all" style="background:none;border:0;font-size:.76rem;color:var(--mu);text-decoration:underline">↺ Reiniciar progreso general (volver a cero)</button></div>';
   h+='</div></div>';
 
-  $("main").innerHTML=h;bind();window.scrollTo(0,0);if(nb)confetti();
+  $("main").innerHTML=h;bind();
+  if(!preserveScroll)window.scrollTo(0,0);
+  if(nb)confetti();
 }
 function bind(){
-  document.querySelectorAll("[data-mtab]").forEach(function(b){b.onclick=function(){activeMonth=+b.dataset.mtab;home()}});
+  document.querySelectorAll("[data-mtab]").forEach(function(b){b.onclick=function(){activeMonth=+b.dataset.mtab;keepScroll(function(){home(null,"",true)})}});
   document.querySelectorAll("[data-allpins]").forEach(function(b){b.onclick=function(){openPinsModal()}});
   document.querySelectorAll("[data-pitch]").forEach(function(b){b.onclick=function(){pitch()}});
   document.querySelectorAll("[data-gym]").forEach(function(b){b.onclick=function(){gym()}});
