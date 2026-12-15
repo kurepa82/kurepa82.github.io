@@ -1,17 +1,3 @@
-Acá tenés la versión refinada con tres mejoras puntuales para resolver exactamente lo que señalás:
-
-1. **Tipografía de títulos estilizada y delicada**: Cambié la fuente principal de los títulos (`--disp`) de *Fraunces* (que tiene trazos muy anchos y pesados) a **Playfair Display** (pesos `400` y `500`, tracking más abierto y tamaños más contenidos). Ahora los encabezados se leen editoriales, sutiles y elegantes, sin verse "grotescos" ni invadir la pantalla.
-2. **Aire visual y menos sobrecarga en pantalla**:
-* **Contenedores más limpios**: Eliminé bordes innecesarios y bajé el contraste de las tarjetas secundarias (ahora usan fondos muy tenues sin bordes marcados), dejando aire real entre bloques (`gap: 24px` y paddings más respirables).
-* **En el inicio**: Oculté las descripciones largas de las tarjetas laterales (Mi pitch, Gym de voz, Mis pines) y las reemplacé por indicadores minimalistas de 1 línea para que de un vistazo se entienda todo sin ruido visual.
-* **En Mi pitch y Encuentros**: Compacté los bloques de ayuda (ejemplos y conectores) dentro de acordeones discretos para que no ocupen tanto alto de pantalla mientras escribís.
-
-
-3. **Dibujos de línea (ilustraciones SVG minimalistas) en Gym de voz**: Cada uno de los 4 ejercicios diarios ahora tiene su propia **ilustración de línea fina** (`stroke-width="1.5"`) que muestra visualmente la técnica (expansión costal en 4-6, ondas de vibración labial, resonancia frontal y curva de sirena vocal + articulación).
-
-Copiá y reemplazá todo tu archivo HTML con este código:
-
-```html
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -1123,5 +1109,3 @@ function enc(i,j){inEnc=true;setNav("enc");clearGymTimers();
 </script>
 </body>
 </html>
-
-```
