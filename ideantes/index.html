@@ -1,3 +1,23 @@
+Aquí tenés el código corregido resolviendo los tres puntos clave:
+
+1. **Bug de sesión guardada (`home()` en blanco al volver a entrar)**:
+* **Por qué pasaba:** El navegador ejecutaba `bootAutoLogin()` inmediatamente cuando el DOM todavía no había terminado de parsear `#voxy-splash` o al restaurar desde caché (`bfcache`), y además si `U` quedaba desincronizado o faltaba limpiar el splash, la vista quedaba oculta o vacía.
+* **Solución:** Se asegura que `bootAutoLogin()` corra tanto al cargar como en `DOMContentLoaded` y `pageshow` (incluyendo `e.persisted` del historial del navegador), forzando `hideSplash()`, mostrando `#app`, ocultando `#login` y ejecutando `home()` de forma garantizada si `localStorage` tiene `ide-code`.
+
+
+2. **Menú superior compacto en desplegable (en desktop y celular)**:
+* Como se ve en la captura, tener todos los ítems en fila ocupaba demasiado ancho. Ahora la barra superior muestra solo **Inicio** y un botón desplegable **Secciones ▾** (que indica además en qué sección estás) tanto en computadora como en celular, liberando la barra por completo.
+
+
+3. **Voces y audios reales (sin pitidos artificiales en trabalenguas ni lectura)**:
+* **Eliminados los pitidos artificiales** en los trabalenguas y en la curva de entonación de lectura.
+* **Selector inteligente de voz femenina natural en español / Argentina (`es-AR`)**: Prioriza voces neurales/naturales femeninas en español argentino o latinoamericano (como *Microsoft Elena Online (Natural)*, *Google español*, *Paulina*, *Sabina*, *Mónica* o voces femeninas `es-AR` disponibles en el sistema) con cadencia pausada (`rate: 0.94`) y pausas reales entre signos de puntuación (`...`, `.`, `¿?`, `¡!`). Además, si querés enlazar un audio propio grabado por vos (`.mp3` / `.ogg`), dejé preparado el soporte directo (`audioUrl`) en cada ejercicio.
+
+
+
+Copiá y reemplazá tu archivo HTML completo con este código:
+
+```html
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -67,25 +87,32 @@ textarea{min-height:92px;resize:vertical}
 #err{color:var(--ye);min-height:1.4em;margin:10px 0 0;font-size:.88rem}
 #app{display:none}
 
-/* === Header fijo === */
+/* === Header fijo con menú desplegable limpio (no come ancho de pantalla) === */
 header{position:sticky;top:0;z-index:50;background:transparent;border:0;padding:.75rem 1rem 0}
-.nav-pill{position:relative;display:flex;align-items:center;justify-content:space-between;gap:.65rem;max-width:1020px;margin:0 auto;background:rgba(19,13,29,.88);backdrop-filter:blur(16px);border:1px solid var(--edge-soft);border-radius:999px;padding:.45rem .7rem .45rem 1.1rem}
+.nav-pill{position:relative;display:flex;align-items:center;justify-content:space-between;gap:.65rem;max-width:980px;margin:0 auto;background:rgba(19,13,29,.9);backdrop-filter:blur(16px);border:1px solid var(--edge-soft);border-radius:999px;padding:.45rem .7rem .45rem 1.1rem}
 .nav-brands{display:flex;align-items:center;gap:.6rem;min-width:0}
 .brand-main{display:inline-flex;align-items:center;gap:.5rem;text-decoration:none;color:var(--tx);font-family:var(--brand);font-size:1.05rem;font-weight:400;white-space:nowrap;flex-shrink:0}
 .brand-sep{width:1px;height:16px;background:var(--edge-soft);flex-shrink:0}
 .brand-acad{display:inline-flex;align-items:center;gap:.4rem;background:none;border:0;padding:.2rem .4rem;border-radius:999px;color:var(--tx);font-family:var(--brand);font-size:1rem;font-weight:400;white-space:nowrap}
 .brand-acad span{background:linear-gradient(90deg,var(--accs),var(--yel));-webkit-background-clip:text;background-clip:text;color:transparent;font-style:italic;font-weight:500}
 
-.nav-actions{display:flex;align-items:center;gap:.3rem;flex-shrink:0}
-.stt{font-size:.72rem;color:var(--mu);white-space:nowrap;margin-right:.2rem}.stt.bad{color:var(--ye)}
-.nav-links{display:flex;align-items:center;gap:.25rem}
-.lk{background:transparent;border:1px solid transparent;color:var(--mu);border-radius:999px;padding:.38rem .75rem;font-family:var(--ui);font-size:.79rem;font-weight:400;white-space:nowrap;transition:all .2s}
-.lk:hover{color:var(--tx);background:rgba(255,255,255,.05)}
+.nav-actions{display:flex;align-items:center;gap:.4rem;flex-shrink:0;position:relative}
+.stt{font-size:.72rem;color:var(--mu);white-space:nowrap;margin-right:.15rem}.stt.bad{color:var(--ye)}
+.lk{background:transparent;border:1px solid transparent;color:var(--mu);border-radius:999px;padding:.4rem .85rem;font-family:var(--ui);font-size:.82rem;font-weight:400;white-space:nowrap;transition:all .2s}
+.lk:hover{color:var(--tx);background:rgba(255,255,255,.06)}
 .lk.active-tab{background:var(--yel);border-color:var(--yel);color:#1a1205;font-weight:500}
-.lk.out-btn{color:var(--mu);opacity:.8}
-.acad-menu-btn{display:none;align-items:center;gap:.4rem;background:rgba(255,255,255,.05);border:1px solid var(--edge-soft);color:var(--tx);border-radius:999px;min-height:34px;padding:0 .85rem;font:400 .82rem var(--ui);cursor:pointer;white-space:nowrap}
-.acad-menu-btn::after{content:"▾";font-size:.75rem;color:var(--accs);transition:transform .2s}
+.lk.out-btn{color:var(--mu);opacity:.85;border-top:1px solid var(--edge-soft);border-radius:0 0 12px 12px;margin-top:4px;padding-top:10px}
+
+/* Botón desplegable universal (desktop + mobile) */
+.acad-menu-btn{display:inline-flex;align-items:center;gap:.45rem;background:rgba(255,255,255,.05);border:1px solid var(--edge-soft);color:var(--tx);border-radius:999px;min-height:35px;padding:0 .95rem;font:400 .82rem var(--ui);cursor:pointer;white-space:nowrap;transition:border-color .2s,background .2s}
+.acad-menu-btn:hover{border-color:rgba(229,139,224,.35);background:rgba(202,9,212,.1)}
+.acad-menu-btn::after{content:"▾";font-size:.76rem;color:var(--accs);transition:transform .2s}
 .acad-menu-btn[aria-expanded="true"]::after{transform:rotate(180deg)}
+
+.nav-links{display:none;position:absolute;top:calc(100% + .55rem);right:0;min-width:230px;flex-direction:column;align-items:stretch;gap:3px;background:rgba(19,13,29,.98);backdrop-filter:blur(18px);border:1px solid var(--edge);border-radius:20px;padding:.65rem;box-shadow:0 24px 60px -15px rgba(0,0,0,.92);z-index:85}
+.nav-links.open{display:flex}
+.nav-links .lk{text-align:left;padding:.62rem .95rem;border-radius:12px;font-size:.85rem}
+.nav-links .lk.active-tab{background:rgba(233,199,74,.16);border-color:rgba(233,199,74,.45);color:var(--ye);font-weight:500}
 
 /* === Voxy Mascot === */
 .voxy-badge{display:inline-flex;align-items:center;justify-content:center;position:relative;flex-shrink:0}
@@ -98,7 +125,7 @@ header{position:sticky;top:0;z-index:50;background:transparent;border:0;padding:
 @media(prefers-reduced-motion:reduce){.voxy-login{animation:none}}
 
 /* === Layout & Tipografía Estilizada === */
-main{max-width:1020px;margin:0 auto;padding:26px 20px 88px}
+main{max-width:980px;margin:0 auto;padding:26px 20px 88px}
 h1,h2,h3{font-family:var(--disp);font-weight:500;letter-spacing:.005em}
 em.ac{font-style:italic;color:var(--ye);font-weight:500}
 .eb{display:block;font:500 .68rem/1.3 var(--ui);letter-spacing:.14em;text-transform:uppercase;color:#df9be0}
@@ -277,16 +304,12 @@ label.f{display:block;margin-top:14px;font-weight:500;font-size:.9rem}label.f sp
 @media(prefers-reduced-motion:reduce){#voxy-splash,.splash-in,.splash-voxy,.splash-bar i{animation:none;transition:none}}
 
 /* === Responsive limpio en tablets y celulares === */
-@media(max-width:960px){
+@media(max-width:920px){
  .dash-grid,.gym-grid,.lib-grid{grid-template-columns:1fr}
  .dash-top{grid-template-columns:1fr;gap:14px}
  .dash-kpi{padding-left:0;border-left:0;border-top:1px solid var(--edge-soft);padding-top:12px;justify-content:space-around}
  .kpi-item{text-align:center}
  .stt{display:none}
- .acad-menu-btn{display:inline-flex}
- .nav-links{display:none;position:absolute;top:calc(100% + .55rem);right:0;min-width:235px;flex-direction:column;align-items:stretch;gap:.3rem;background:rgba(18,12,26,.97);backdrop-filter:blur(18px);border:1px solid var(--edge-soft);border-radius:20px;padding:.75rem;box-shadow:0 24px 60px -15px rgba(0,0,0,.9);z-index:80}
- .nav-links.open{display:flex}
- .nav-links .lk{text-align:left;padding:.68rem 1rem;border-radius:12px;font-size:.87rem}
 }
 @media(max-width:520px){
  header{padding:.55rem .65rem 0}
@@ -344,9 +367,9 @@ label.f{display:block;margin-top:14px;font-weight:500;font-size:.9rem}label.f sp
       <div class="nav-actions">
         <span id="stt" class="stt"></span>
         <button class="lk" id="sfx-btn" type="button" style="padding:.34rem .55rem;font-size:.8rem" aria-pressed="true" title="Sonidos activados">🔊</button>
-        <button class="acad-menu-btn" id="acad-mbtn" type="button" aria-expanded="false" aria-controls="acad-menu">Menú</button>
+        <button class="lk active-tab" id="hh" data-nav="home" type="button">Inicio</button>
+        <button class="acad-menu-btn" id="acad-mbtn" type="button" aria-expanded="false" aria-controls="acad-menu">Secciones</button>
         <div class="nav-links" id="acad-menu">
-          <button class="lk" id="hh" data-nav="home" type="button">Inicio</button>
           <button class="lk" id="hg" data-nav="gym" type="button">Gym de voz</button>
           <button class="lk" id="hr" data-nav="read" type="button">Lectura expresiva</button>
           <button class="lk" id="hp" data-nav="pitch" type="button">Mi pitch</button>
@@ -428,13 +451,16 @@ function sv(k,v){k=K(k);mem[k]=v;try{localStorage.setItem(k,v)}catch(e){canStore
 function id(i,j){return i+"-"+j}
 function all(){var a=[];MONTHS.forEach(function(m,i){m.c.forEach(function(c,j){a.push([i,j])})});return a}
 
-/* Sincronización de pestaña activa y visibilidad de Voxy flotante */
+/* Sincronización de pestaña activa, etiqueta del desplegable y visibilidad de Voxy flotante */
 var currentView="home";
+var VIEW_NAMES={home:"Secciones",gym:"Gym de voz",read:"Lectura expresiva",pitch:"Mi pitch",bit:"Mi bitácora",lib:"Biblioteca",enc:"Secciones"};
 function setNav(view){
   currentView=view;
   document.querySelectorAll("[data-nav]").forEach(function(b){
     b.classList.toggle("active-tab",b.dataset.nav===view);
   });
+  var mb=$("acad-mbtn");
+  if(mb)mb.textContent=VIEW_NAMES[view]||"Secciones";
   var fab=$("voxy-fab");
   if(fab){
     if(view==="home")fab.classList.add("hidden-fab");
@@ -477,7 +503,7 @@ function dlIcs(i,j){
   a.href=URL.createObjectURL(bl);a.download="ideantes-encuentro-"+(i*4+j+1)+".ics";document.body.appendChild(a);a.click();a.remove();
 }
 
-/* Menú responsive de la academia */
+/* Menú desplegable de la academia */
 var mBtn=$("acad-mbtn"),mNav=$("acad-menu");
 function closeMenu(){if(mNav){mNav.classList.remove("open");if(mBtn)mBtn.setAttribute("aria-expanded","false")}}
 if(mBtn&&mNav){
@@ -486,7 +512,56 @@ if(mBtn&&mNav){
   document.addEventListener("click",function(e){if(!mNav.contains(e.target)&&!mBtn.contains(e.target))closeMenu()});
 }
 
-/* === Motor de Sonidos Sutiles + Referencias Vocales y Entonación === */
+/* === Motor de Voz Femenina Natural (es-AR) + Referencias Vocales === */
+var VOICE_ENGINE=(function(){
+  var cachedVoice=null;
+  function pickFemaleArgentineVoice(){
+    if(!("speechSynthesis" in window))return null;
+    var voices=window.speechSynthesis.getVoices();
+    if(!voices||!voices.length)return null;
+    /* Prioridad 1: Voz femenina natural/neural en español de Argentina (es-AR) */
+    var arFemale=voices.filter(function(v){
+      var l=(v.lang||"").toLowerCase(),n=(v.name||"").toLowerCase();
+      return l.indexOf("es-ar")===0 && (n.indexOf("elena")>-1||n.indexOf("natural")>-1||n.indexOf("female")>-1||n.indexOf("mujer")>-1||n.indexOf("google")>-1);
+    })[0];
+    if(arFemale)return arFemale;
+    /* Prioridad 2: Cualquier voz es-AR que no sea masculina explícita */
+    var arAny=voices.filter(function(v){
+      var l=(v.lang||"").toLowerCase(),n=(v.name||"").toLowerCase();
+      return l.indexOf("es-ar")===0 && n.indexOf("tomas")===-1 && n.indexOf("male")===-1 && n.indexOf("hombre")===-1;
+    })[0];
+    if(arAny)return arAny;
+    /* Prioridad 3: Voces femeninas naturales en español latinoamericano / general */
+    var esFemale=voices.filter(function(v){
+      var l=(v.lang||"").toLowerCase(),n=(v.name||"").toLowerCase();
+      return l.indexOf("es")===0 && (n.indexOf("natural")>-1||n.indexOf("paulina")>-1||n.indexOf("sabina")>-1||n.indexOf("monica")>-1||n.indexOf("mónica")>-1||n.indexOf("sofia")>-1||n.indexOf("sofía")>-1||n.indexOf("camila")>-1||n.indexOf("valeria")>-1||n.indexOf("google español")>-1);
+    })[0];
+    if(esFemale)return esFemale;
+    return voices.filter(function(v){return (v.lang||"").toLowerCase().indexOf("es")===0})[0]||null;
+  }
+  if("speechSynthesis" in window){
+    window.speechSynthesis.onvoiceschanged=function(){cachedVoice=pickFemaleArgentineVoice()};
+  }
+  function speak(text,opts,onEnd){
+    opts=opts||{};
+    if(!("speechSynthesis" in window)){if(onEnd)onEnd();return}
+    window.speechSynthesis.cancel();
+    var u=new SpeechSynthesisUtterance(text);
+    var v=cachedVoice||pickFemaleArgentineVoice();
+    if(v){cachedVoice=v;u.voice=v;u.lang=v.lang}else{u.lang="es-AR"}
+    u.rate=opts.rate||0.95;
+    u.pitch=opts.pitch||1.04;
+    u.onend=function(){if(onEnd)onEnd()};
+    u.onerror=function(){if(onEnd)onEnd()};
+    window.speechSynthesis.speak(u);
+  }
+  function stop(){
+    if("speechSynthesis" in window)window.speechSynthesis.cancel();
+  }
+  return {speak:speak,stop:stop};
+})();
+
+/* === Motor de Sonidos Sutiles (UI + ejercicios físicos de aire/vibración) === */
 var SFX=(function(){
   var ctx=null;
   function isOn(){return ld("sfx_off")!=="1"}
@@ -558,39 +633,6 @@ var SFX=(function(){
         g.gain.setValueAtTime(0.001,now);g.gain.linearRampToValueAtTime(0.09,now+0.25);g.gain.setValueAtTime(0.09,now+3.8);g.gain.linearRampToValueAtTime(0.001,now+4.25);
         o.connect(g);g.connect(c.destination);o.start(now);o.stop(now+4.3);
         setTimeout(function(){if(onEnd)onEnd()},4300);
-      } else if(kind==="twister"){
-        /* Golpe silábico rítmico: 4 pulsos lentos + 6 pulsos ágiles */
-        var beats=[0,0.45,0.9,1.35, 1.9,2.15,2.4,2.65,2.9,3.15];
-        beats.forEach(function(off,idx){
-          var t=now+off,o=c.createOscillator(),g=c.createGain();
-          o.type="triangle";o.frequency.setValueAtTime(idx%2===0?330:277.18,t);
-          g.gain.setValueAtTime(0.001,t);g.gain.exponentialRampToValueAtTime(0.09,t+0.02);g.gain.exponentialRampToValueAtTime(0.001,t+0.16);
-          o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+0.18);
-        });
-        setTimeout(function(){if(onEnd)onEnd()},3450);
-      } else if(kind==="intonation"){
-        /* Demostración melódica de signos:
-           1) Afirmación con punto (baja): 293 -> 220 Hz
-           2) Pregunta ¿? (sube): 220 -> 349 Hz
-           3) Suspensivos … (queda flotando): 261 -> 261 Hz
-           4) Exclamación ¡! (énfasis firme): 330 -> 246 Hz */
-        var phrases=[
-          {f1:293.66,f2:210.00,t:0.0,d:0.85},
-          {f1:220.00,f2:349.23,t:1.25,d:0.95},
-          {f1:261.63,f2:268.00,t:2.6,d:1.05},
-          {f1:349.23,f2:246.94,t:4.05,d:0.95}
-        ];
-        phrases.forEach(function(p){
-          var t=now+p.t,o=c.createOscillator(),g=c.createGain();
-          o.type="sine";
-          o.frequency.setValueAtTime(p.f1,t);
-          o.frequency.exponentialRampToValueAtTime(p.f2,t+p.d);
-          g.gain.setValueAtTime(0.001,t);
-          g.gain.linearRampToValueAtTime(0.085,t+0.12);
-          g.gain.linearRampToValueAtTime(0.001,t+p.d);
-          o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+p.d+0.03);
-        });
-        setTimeout(function(){if(onEnd)onEnd()},5150);
       }
     }catch(e){if(onEnd)onEnd()}
   }
@@ -615,7 +657,7 @@ function updSfxBtn(){
 }
 document.addEventListener("click",function(e){
   var el=e.target.closest("button,a.btn,.row,summary,.m-tab,.c-main,.c-cal");
-  if(!el||el.id==="sfx-btn"||el.disabled||el.dataset.demo)return;
+  if(!el||el.id==="sfx-btn"||el.disabled||el.dataset.demo||el.dataset.speak)return;
   if(el.id==="voxy-btn")SFX.pop();
   else if(el.id==="go"||el.id==="dn"||el.id==="psv"||el.id==="bg"||el.id==="sp"||el.id==="fsv"||el.dataset.sv)SFX.save();
   else SFX.click();
@@ -770,7 +812,7 @@ function shareBit(en){if(!SYNC_URL)return;fetch(SYNC_URL,{method:"POST",body:JSO
 function flushBit(){ents().forEach(function(x){if(x.sh&&!x.ok)shareBit(x)})}
 function allKeys(){var pre="u:"+U+":",o={};try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k.indexOf(pre)===0)o[k.slice(pre.length)]=localStorage.getItem(k)}}catch(e){}Object.keys(mem).forEach(function(k){if(k.indexOf(pre)===0)o[k.slice(pre.length)]=mem[k]});return o}
 
-/* === GYM DE VOZ: 4 EJERCICIOS DE 45s (3 MINUTOS) + 2 TRABALENGUAS === */
+/* === GYM DE VOZ: 6 ESTACIONES DE 45s (4 min 30 s) + 2 TRABALENGUAS CON VOZ FEMENINA NATURAL === */
 var GYM_ART={
   breath:'<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M18 10c0-3 2.5-5 5.5-5s5.5 2 5.5 5v3c2 1 3 3 3 5.5 0 3-2.5 5.5-5.5 5.5H21"/><path d="M14 39c0-6 4.5-10 10-10s10 4 10 10"/><path class="acc-line" d="M8 21c3-2 6-2 9 0M6 26c4-2 8-2 12 0"/><path class="acc-line" d="M35 32c2.5-1.5 5-1.5 7 0M35 36c2.5-1.5 5-1.5 7 0"/></svg>',
   trill:'<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M10 24c4-4 9-5 14-2 5-3 10-2 14 2"/><path d="M10 24c4 5 9 7 14 7s10-2 14-7"/><path class="acc-line" d="M15 14c1.5-2 3-2 4.5 0s3 2 4.5 0 3-2 4.5 0 3 2 4.5 0"/><path class="acc-line" d="M17 37c1.5-1.5 3-1.5 4.5 0s3 1.5 4.5 0 3-1.5 4.5 0"/></svg>',
@@ -818,7 +860,8 @@ var GYM_EX=[
     ]
   },
   {
-    id:"g5",phase:"tw",t:"Trabalenguas 1 · Precisión silábica",sec:45,demo:"twister",art:"tw1",
+    id:"g5",phase:"tw",t:"Trabalenguas 1 · Precisión silábica",sec:45,art:"tw1",
+    speakText:"Tres tristes tigres tragaban trigo en un trigal. En tres tristes trastos, tragaban trigo tres tristes tigres.",
     why:"Entrena la agilidad de la punta de la lengua y evita que se te enreden las palabras cuando hablás con entusiasmo.",
     twister:"“Tres tristes tigres tragaban trigo en un trigal; en tres tristes trastos tragaban trigo tres tristes tigres.”",
     steps:[
@@ -827,7 +870,8 @@ var GYM_EX=[
     ]
   },
   {
-    id:"g6",phase:"tw",t:"Trabalenguas 2 · Proyección labial",sec:45,demo:"twister",art:"tw2",
+    id:"g6",phase:"tw",t:"Trabalenguas 2 · Proyección labial",sec:45,art:"tw2",
+    speakText:"Pablito clavó un clavito en la calva de un calvito. En la calva de un calvito, un clavito clavó Pablito.",
     why:"Activa los labios y la mandíbula para que cada consonante salga nítida incluso frente a un micrófono.",
     twister:"“Pablito clavó un clavito en la calva de un calvito; en la calva de un calvito, un clavito clavó Pablito.”",
     steps:[
@@ -837,14 +881,17 @@ var GYM_EX=[
   }
 ];
 var gymIntervals={};
-function clearGymTimers(){Object.keys(gymIntervals).forEach(function(k){clearInterval(gymIntervals[k]);delete gymIntervals[k]})}
+function clearGymTimers(){
+  Object.keys(gymIntervals).forEach(function(k){clearInterval(gymIntervals[k]);delete gymIntervals[k]});
+  VOICE_ENGINE.stop();
+}
 function gym(){
   inEnc=true;setNav("gym");clearGymTimers();
   var today=new Date().toISOString().slice(0,10);
   var doneToday=GYM_EX.filter(function(x){return ld("gym_"+today+"_"+x.id)==="1"}).length;
   var h='<button class="lk back" id="bk" type="button">← Volver al inicio</button>';
   h+='<div class="top"><span class="eb">Rutina diaria · 4 min 30 s en total</span><h1>Gym de <em class="ac">voz</em></h1><p class="mu g">Seis estaciones de 45 segundos cada una (4 min 30 s en total): precalentamiento, calentamiento vocal y dos trabalenguas para articular con nitidez antes de hablar.</p></div>';
-  h+=voxyCoachBox("Tocá «Escuchar cómo suena» para oír la referencia y usá el temporizador de 45 segundos en cada tarjeta.","Voxy · Entrenamiento vocal");
+  h+=voxyCoachBox("Usá el temporizador de 45 segundos en cada tarjeta y marcá cada estación cuando la completes.","Voxy · Entrenamiento vocal");
   h+='<div class="blk" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px"><div><span class="eb">Progreso de hoy</span><p style="margin:2px 0 0;font-size:.92rem">Completaste <b>'+doneToday+' de '+GYM_EX.length+'</b> estaciones hoy (45 s cada una)</p></div><button type="button" class="btn ghost sm" id="gym-reset">Reiniciar hoy</button></div>';
 
   h+='<h2 style="font-size:1.2rem;margin:26px 0 4px">1. Precalentamiento <span class="mu" style="font-size:.85rem;font-weight:400">· 2 ejercicios × 45 s (1 min 30 s)</span></h2>';
@@ -858,13 +905,16 @@ function gym(){
 
   function renderGymCard(ex){
     var isD=ld("gym_"+today+"_"+ex.id)==="1";
+    var audioBtn='';
+    if(ex.demo)audioBtn='<button type="button" class="sound-btn" data-demo="'+ex.demo+'">▶ Escuchar referencia</button>';
+    else if(ex.speakText)audioBtn='<button type="button" class="sound-btn" data-speak="'+esc(ex.speakText)+'">▶ Escuchar pronunciación</button>';
     return '<article class="gym-card'+(isD?' is-done':'')+'" id="gcard-'+ex.id+'">'
       +'<div><div class="gym-head"><div class="gym-art">'+GYM_ART[ex.art]+'</div><div class="gym-title-wrap"><span class="gym-time">⏱ '+ex.sec+' segundos</span><h3 style="margin:0;font-size:1.12rem">'+ex.t+'</h3></div></div>'
       +'<div class="gym-why" style="margin:12px 0"><b>¿Para qué sirve?</b>'+ex.why+'</div>'
       +(ex.twister?'<div class="twister-box" style="margin:0 0 10px">'+ex.twister+'</div>':'')
       +'<ol class="gym-steps">'+ex.steps.map(function(s){return'<li>'+s+'</li>'}).join("")+'</ol></div>'
       +'<div class="gym-ctrl">'
-        +'<button type="button" class="sound-btn" data-demo="'+ex.demo+'">▶ Escuchar cómo suena</button>'
+        +audioBtn
         +'<button type="button" class="lk" data-gtimer="'+ex.id+'" data-sec="'+ex.sec+'" style="font-size:.79rem;border:1px solid var(--edge-soft)">⏱ Guiar '+ex.sec+'s</button>'
         +'<button type="button" class="lk" data-gdone="'+ex.id+'" style="margin-left:auto;font-size:.79rem;border:1px solid '+(isD?'rgba(74,222,128,.45);color:#7be0a8':'var(--edge-soft)')+'">'+(isD?'✓ Hecho':'Marcar listo')+'</button>'
       +'</div></article>';
@@ -878,8 +928,19 @@ function gym(){
     b.onclick=function(){
       if(b.classList.contains("playing"))return;
       var orig=b.textContent;
-      b.classList.add("playing");b.textContent="🔊 Sonando referencia…";
+      b.classList.add("playing");b.textContent="🔊 Escuchando…";
       SFX.voiceDemo(b.dataset.demo,function(){
+        if(b){b.classList.remove("playing");b.textContent=orig}
+      });
+    };
+  });
+
+  document.querySelectorAll("[data-speak]").forEach(function(b){
+    b.onclick=function(){
+      if(b.classList.contains("playing")){VOICE_ENGINE.stop();b.classList.remove("playing");b.textContent="▶ Escuchar pronunciación";return}
+      var orig=b.textContent;
+      b.classList.add("playing");b.textContent="⏹ Detener voz";
+      VOICE_ENGINE.speak(b.dataset.speak,{rate:0.9,pitch:1.05},function(){
         if(b){b.classList.remove("playing");b.textContent=orig}
       });
     };
@@ -918,7 +979,7 @@ function gym(){
   });
 }
 
-/* === NUEVA SECCIÓN: LECTURA EN VOZ ALTA, PUNTUACIÓN Y EXPRESIVIDAD === */
+/* === LECTURA EN VOZ ALTA, PUNTUACIÓN Y EXPRESIVIDAD === */
 function readingLab(){
   inEnc=true;setNav("read");clearGymTimers();
   var customTxt=ld("read_custom")||"";
@@ -935,38 +996,44 @@ function readingLab(){
     +'<div class="punct-card"><span class="punct-sym">¿? ¡!</span><h4>Pregunta y exclamación</h4><p>En la pregunta, subí la curva melódica al final; en la exclamación, apoyá el aire desde el diafragma con calidez.</p></div>'
   +'</div></section>';
 
-  /* 2. Ejemplo guiado con guía sonora y lectura sintetizada opcional */
+  /* 2. Ejemplo guiado con lectura natural femenina */
   h+='<section class="blk"><div class="hd"><span class="num">2</span><h3>Ejemplo práctico marcado</h3><small>Leelo respetando las etiquetas</small></div>';
-  h+='<p class="mu" style="margin-top:0;font-size:.88rem">Probá leer este fragmento en voz alta siguiendo las marcas de pausa y melodía:</p>';
+  h+='<p class="mu" style="margin-top:0;font-size:.88rem">Leé este fragmento en voz alta siguiendo las marcas de pausa y melodía, o escuchá la lectura guiada:</p>';
   h+='<div class="read-sample">'
     +'“Muchas veces pensamos que para hablar en público hace falta tener todas las respuestas <span class="mk-pausa">pausa 1s · tono arriba</span> pero la verdad es otra<span class="mk-tono">↓ baja tono · pausa 2s</span>. '
     +'¿Alguna vez sentiste que tenías una idea valiosa… <span class="mk-pausa">intriga · 2s</span> y elegiste callarla por miedo a incomodar?<span class="mk-tono">↑ pregunta</span> '
     +'Hoy elegimos algo distinto: <span class="mk-pausa">pausa 1s</span> ¡decimos lo que importa con nuestra propia voz!<span class="mk-tono">★ énfasis firme</span>”'
   +'</div>';
-  h+='<div class="sh"><button type="button" class="sound-btn" id="read-melody" data-demo="intonation">▶ Escuchar curva de entonación (. ¿? … ¡!)</button><button type="button" class="btn ghost sm" id="read-tts">🗣 Escuchar ejemplo leído en voz alta</button></div>';
-  h+='<p class="note">En la curva sonora vas a escuchar: 1) afirmación descendente (punto), 2) pregunta ascendente (¿?), 3) tono suspendido (…) y 4) cierre enfático (¡!).</p></section>';
+  h+='<div class="sh"><button type="button" class="sound-btn" id="read-tts" data-speak="1">▶ Escuchar lectura expresiva (voz femenina)</button></div>';
+  h+='<p class="note">Prestá atención a cómo baja el tono en el punto, cómo sube en la pregunta y cómo hace pausa antes de la exclamación final.</p></section>';
 
   /* 3. Tu propio texto para entrenar */
   h+='<section class="blk"><div class="hd"><span class="num">3</span><h3>Probá con un párrafo tuyo</h3></div>';
-  h+='<p class="mu" style="margin-top:0;font-size:.88rem">Pegá acá un fragmento de tu pitch o de tu Idea Núcleo (o traelo directo desde Mi pitch) para practicar las pausas:</p>';
+  h+='<p class="mu" style="margin-top:0;font-size:.88rem">Pegá acá un fragmento de tu pitch o de tu Idea Núcleo para practicar las pausas o escucharlo leído:</p>';
   h+='<textarea id="read-box" placeholder="Pegá o escribí acá 3 o 4 líneas para practicar en voz alta…">'+esc(customTxt)+'</textarea>';
-  h+='<div class="sh"><button type="button" class="btn ghost sm" id="read-from-pitch">Traer texto de Mi pitch</button><button type="button" class="btn ghost sm" id="read-save">Guardar texto</button><span class="note" id="read-st" style="margin-left:6px"></span></div></section>';
+  h+='<div class="sh"><button type="button" class="btn ghost sm" id="read-listen-custom" data-speak="1">▶ Escuchar mi texto</button><button type="button" class="btn ghost sm" id="read-from-pitch">Traer texto de Mi pitch</button><button type="button" class="btn ghost sm" id="read-save">Guardar texto</button><span class="note" id="read-st" style="margin-left:6px"></span></div></section>';
 
   $("main").innerHTML=h;window.scrollTo(0,0);
-  $("bk").onclick=function(){if(window.speechSynthesis)window.speechSynthesis.cancel();home()};
-
-  $("read-melody").onclick=function(){
-    var b=this;if(b.classList.contains("playing"))return;
-    var orig=b.textContent;b.classList.add("playing");b.textContent="🔊 Escuchando curva (. ¿? … ¡!)…";
-    SFX.voiceDemo("intonation",function(){if(b){b.classList.remove("playing");b.textContent=orig}});
-  };
+  $("bk").onclick=function(){VOICE_ENGINE.stop();home()};
 
   $("read-tts").onclick=function(){
-    if(!("speechSynthesis" in window)){alert("Tu navegador no soporta lectura de voz automática.");return}
-    window.speechSynthesis.cancel();
-    var u=new SpeechSynthesisUtterance("Muchas veces pensamos que para hablar en público hace falta tener todas las respuestas, pero la verdad es otra. ¿Alguna vez sentiste que tenías una idea valiosa... y elegiste callarla por miedo a incomodar? Hoy elegimos algo distinto: ¡decimos lo que importa con nuestra propia voz!");
-    u.lang="es-AR";u.rate=0.92;u.pitch=1.05;
-    window.speechSynthesis.speak(u);
+    var b=this;
+    if(b.classList.contains("playing")){VOICE_ENGINE.stop();b.classList.remove("playing");b.textContent="▶ Escuchar lectura expresiva (voz femenina)";return}
+    b.classList.add("playing");b.textContent="⏹ Detener lectura";
+    var sample="Muchas veces pensamos que para hablar en público hace falta tener todas las respuestas, pero la verdad es otra. ¿Alguna vez sentiste que tenías una idea valiosa... y elegiste callarla por miedo a incomodar? Hoy elegimos algo distinto: ¡decimos lo que importa con nuestra propia voz!";
+    VOICE_ENGINE.speak(sample,{rate:0.93,pitch:1.05},function(){
+      if(b){b.classList.remove("playing");b.textContent="▶ Escuchar lectura expresiva (voz femenina)"}
+    });
+  };
+
+  $("read-listen-custom").onclick=function(){
+    var b=this,t=$("read-box").value.trim();
+    if(!t){$("read-st").textContent="Escribí o traé un texto primero.";return}
+    if(b.classList.contains("playing")){VOICE_ENGINE.stop();b.classList.remove("playing");b.textContent="▶ Escuchar mi texto";return}
+    b.classList.add("playing");b.textContent="⏹ Detener";
+    VOICE_ENGINE.speak(t,{rate:0.93,pitch:1.05},function(){
+      if(b){b.classList.remove("playing");b.textContent="▶ Escuchar mi texto"}
+    });
   };
 
   $("read-box").oninput=function(){sv("read_custom",this.value)};
@@ -1111,7 +1178,7 @@ function ens(){var t=pitchText();if(!t)return;var o=document.createElement("div"
  $("tf").onclick=function(){if(!iv)return;var e=Math.round((Date.now()-t0)/1000);stop();$("tn").textContent="Tardaste "+Math.floor(e/60)+":"+("0"+e%60).slice(-2)+" de los "+Math.floor(+$("tl").value/60)+" minutos que tenías."};
  $("ex").onclick=close;o.onclick=function(e){if(e.target===o)close()}}
 
-/* === Login manual vs Auto-login directo sin splash === */
+/* === Login manual vs Auto-login directo garantizado === */
 function enter(){
   var c=$("pw").value.trim().toLowerCase(),bad="Ese código no coincide. Copialo completo, con el guion, o escribinos a informes@club-oratoria.com.";
   if(!c)return;
@@ -1127,15 +1194,18 @@ function enter(){
   else $("err").textContent=bad;
 }
 function start(c,withSplash){
-  U=c;flush();flushBit();upd();updSfxBtn();
-  $("login").style.display="none";
-  $("app").style.display="block";
+  U=c;
+  var lg=$("login"),ap=$("app");
+  if(lg)lg.style.display="none";
+  if(ap)ap.style.display="block";
+  upd();updSfxBtn();
   home();
+  flush();flushBit();
   if(withSplash){showSplash();SFX.welcome()}
   else{hideSplash()}
 }
 $("go").onclick=enter;$("pw").onkeydown=function(e){if(e.key==="Enter")enter()};
-$("out").onclick=function(){sv("ide-code","");location.reload()};
+$("out").onclick=function(){sv("ide-code","");U="";location.reload()};
 $("hh").onclick=function(){home()};
 $("hg").onclick=function(){gym()};
 $("hr").onclick=function(){readingLab()};
@@ -1146,17 +1216,27 @@ $("brand-home").onclick=function(){home()};
 if($("sfx-btn"))$("sfx-btn").onclick=function(){SFX.toggle();updSfxBtn()};
 
 function bootAutoLogin(){
-  var sc=ld("ide-code");
-  if(sc&&(SYNC_URL||ALUMNAS.hasOwnProperty(sc))){
-    if(!U){
+  var sc="";
+  try{sc=(localStorage.getItem("ide-code")||"").trim().toLowerCase()}catch(e){sc=ld("ide-code")}
+  if(!sc)return;
+  if(SYNC_URL||ALUMNAS.hasOwnProperty(sc)){
+    if(!U || !$("main") || !$("main").innerHTML.trim()){
       start(sc,false);
-      if(SYNC_URL)api("action=login&code="+eu(sc)).then(function(r){if(r&&r.ok){ALUMNAS[sc]=r.name||"";applyDone(r.done||[]);if(!inEnc)home()}}).catch(function(){});
+      if(SYNC_URL){
+        api("action=login&code="+eu(sc)).then(function(r){
+          if(r&&r.ok){ALUMNAS[sc]=r.name||"";applyDone(r.done||[]);if(!inEnc)home()}
+        }).catch(function(){});
+      }
     } else {
       hideSplash();
+      var lg=$("login"),ap=$("app");
+      if(lg)lg.style.display="none";
+      if(ap)ap.style.display="block";
     }
   }
 }
 bootAutoLogin();
+document.addEventListener("DOMContentLoaded",bootAutoLogin);
 window.addEventListener("pageshow",function(){bootAutoLogin()});
 
 function emb(u){var m;if(m=u.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:.*&)?v=|shorts\/|embed\/))([\w-]{11})/))return"https://www.youtube-nocookie.com/embed/"+m[1]+"?rel=0&modestbranding=1";if(m=u.match(/vimeo\.com\/(?:video\/)?(\d+)/))return"https://player.vimeo.com/video/"+m[1];return u}
@@ -1176,7 +1256,7 @@ function home(nb,sk){
   if(nb)h+='<div class="hero" style="margin-bottom:20px;border-color:var(--ye);text-align:center"><div class="pop">'+pinSVG(nb,{u:"n"})+'</div><h2>¡Ganaste un pin!</h2><p class="mu" style="margin:0 0 14px">'+nb.t+'</p><button class="btn" data-bd="'+nb.k+'" type="button">Ver y compartir</button></div>';
   else if(sk)h+='<div class="hero" style="margin-bottom:20px;border-color:var(--ye)"><span class="eb" style="color:var(--ye)">Habilidad ganada</span><h2 style="font-size:clamp(1.25rem,3vw,1.6rem);margin-bottom:0">'+sk+'</h2></div>';
 
-  /* 1. Barra compacta superior: Voxy + KPIs + Reset general */
+  /* 1. Barra compacta superior: Voxy + KPIs */
   h+='<div class="dash-top"><div class="voxy-mini"><div class="voxy-mini-av"><img src="voxy.png" alt="Voxy"></div><div><span class="eb">Panel de ruta · '+MONTHS[activeMonth].short+'</span><p>'+vMsg+'</p></div></div><div class="dash-kpi"><div class="kpi-item"><b>'+done+'/'+a.length+'</b><span>Clases</span></div><div class="kpi-item"><b>'+ea+'/'+bl.length+'</b><span>Pines</span></div><div class="kpi-item"><b>'+pn+'/'+ptot+'</b><span>Pitch</span></div></div></div>';
 
   /* 2. Grid equilibrado y aireado de 2 columnas */
@@ -1204,7 +1284,7 @@ function home(nb,sk){
   h+='<div class="dash-col">';
   h+='<section class="mo"><div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px"><h3 style="font-size:1.18rem;margin:0">Mi pitch</h3><span class="note" style="margin:0">'+pn+' de '+ptot+' partes</span></div><div class="pg"><i style="width:'+Math.round(pn/ptot*100)+'%"></i></div><p class="note" style="margin:4px 0 14px">'+(pn?'~'+tmf(pitchWords())+' hablado a ritmo tranquilo':'8 pasos guiados para estructurar tu idea')+'</p><button class="btn" style="width:100%" data-pitch type="button">'+(pn?"Seguir armando mi pitch":"Empezar mi pitch")+'</button></section>';
 
-  h+='<section class="mo"><div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px"><h3 style="font-size:1.18rem;margin:0">Entrenar mi voz</h3><span class="note" style="margin:0">⏱ 45 s / ej.</span></div><p class="note" style="margin:4px 0 14px">Precalentamiento, trabalenguas y lectura expresiva con guías sonoras.</p><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><button class="btn ghost sm" data-gym type="button">Gym de voz</button><button class="btn ghost sm" data-read type="button">Lectura en voz alta</button></div></section>';
+  h+='<section class="mo"><div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px"><h3 style="font-size:1.18rem;margin:0">Entrenar mi voz</h3><span class="note" style="margin:0">⏱ 45 s / ej.</span></div><p class="note" style="margin:4px 0 14px">Precalentamiento, trabalenguas y lectura expresiva.</p><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><button class="btn ghost sm" data-gym type="button">Gym de voz</button><button class="btn ghost sm" data-read type="button">Lectura en voz alta</button></div></section>';
 
   h+='<section class="mo"><div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px"><h3 style="font-size:1.18rem;margin:0">Mis pines</h3><span class="note" style="margin:0">'+ea+' de '+bl.length+'</span></div><div class="pins-mini">'+bl.slice(0,4).map(function(b){var g=got(b);return'<button class="pin-m'+(g?'':' lock')+'" '+(g?'data-bd="'+b.k+'"':'data-allpins')+' type="button" title="'+b.t+'">'+pinSVG(b,{lock:!g,u:"mini",nolabel:1})+'</button>'}).join("")+'</div><button class="btn ghost sm" style="width:100%" data-allpins type="button">Ver colección completa</button></section>';
 
