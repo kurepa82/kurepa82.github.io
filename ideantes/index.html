@@ -1,24 +1,3 @@
-Aquí tenés el código completo y actualizado con todas las mejoras solicitadas e integradas en tu diseño:
-
-1. **Auto-login directo + `pageshow**`: Si existe `ide-code` guardado, entra directo al panel (`home()`) sin mostrar `#voxy-splash`. La animación de bienvenida solo corre al iniciar sesión manualmente desde el botón **Entrar**, y se agregó el listener `pageshow` para restaurar la vista si volvés desde otra pestaña o historial en el celular.
-2. **Menú superior sincronizado y responsive**: Resalta con estilo activo la pestaña en la que estás (**Inicio**, **Gym de voz**, **Mi pitch**, **Mi bitácora** o **Biblioteca**) tanto en escritorio como en el desplegable táctil móvil.
-3. **Diseño limpio y tipografía refinada**:
-* **Títulos más livianos y elegantes**: Se bajó el peso visual (`font-weight: 600` y escalas más armónicas en `Fraunces`) para que no compitan ni se vean pesados.
-* **Contenedores silenciosos**: Solo la tarjeta de **Tu próxima clase** conserva el borde neón y brillo protagonista; el resto usa superficies suaves sin bordes encendidos.
-* **Biblioteca separada**: Movida a su propia pestaña (`Biblioteca`), dejando el inicio en dos columnas limpias y equilibradas sin scroll largo.
-* **Voxy sin duplicarse**: El botón flotante se oculta en **Inicio** (donde Voxy ya saluda arriba) y aparece en las clases, el Gym de voz, el pitch y la bitácora.
-
-
-4. **Nueva sección: Gym de voz (rutina diaria de < 5 minutos)**:
-* Accesible desde el menú superior (**Gym de voz**) y con acceso rápido desde el panel.
-* Dividida en **Precalentamiento** (relajación y aire, ~2 min) y **Calentamiento vocal** (resonancia y dicción, ~2 min 30 s) para entrenar cada día antes de hablar o ensayar.
-* Cada ejercicio incluye **para qué sirve**, pasos claros, **un sintetizador de audio real (Web Audio API)** con botón **"▶ Escuchar cómo suena"** para oír la referencia sonora (lip trill, sirena vocal, resonancia nasal, proyección) y un **temporizador guiado** de 30–45 segundos.
-
-
-
-Copiá y reemplazá tu archivo HTML completo con este código:
-
-```html
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -1140,4 +1119,3 @@ function enc(i,j){inEnc=true;setNav("enc");clearGymTimers();
 </script>
 </body>
 </html>
-```
