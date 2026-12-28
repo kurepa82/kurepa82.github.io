@@ -135,6 +135,20 @@ header{position:sticky;top:0;z-index:50;padding:.75rem 1rem 0}
 .toc-head .eyebrow{margin-bottom:.6rem}
 .toc-head h3{font-size:clamp(1.5rem,2.6vw,2rem);margin-bottom:.35rem}
 .toc-head p{color:var(--mute);font-size:.94rem;max-width:44em}
+.toc-trigger{
+  background:none;
+  border:0;
+  color:var(--tx);
+  font:500 .94rem Inter,system-ui,sans-serif;
+  text-decoration:underline;
+  text-decoration-color:var(--accs);
+  text-underline-offset:.3em;
+  cursor:pointer;
+  padding:.3rem 0;
+  transition:color .2s;
+  white-space:nowrap;
+}
+.toc-trigger:hover{color:var(--accs)}
 .toc-flow{display:grid;grid-template-columns:repeat(6,1fr);gap:.9rem;align-items:start}
 .toc-step{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:.6rem}
 .toc-step:not(:last-child)::after{content:"→";position:absolute;top:38px;right:-.65rem;color:var(--accs);font-size:1rem;font-weight:500;opacity:.7}
@@ -148,16 +162,19 @@ header{position:sticky;top:0;z-index:50;padding:.75rem 1rem 0}
 /* === Ventana pop-up (modal) de los 3 meses === */
 .modal-overlay{position:fixed;inset:0;z-index:200;display:none;align-items:center;justify-content:center;padding:1.25rem;background:rgba(10,6,14,.78);backdrop-filter:blur(10px)}
 .modal-overlay.open{display:flex}
-.modal-box{position:relative;width:100%;max-width:680px;background:var(--bg2);border:1px solid var(--edge);border-radius:26px;padding:clamp(1.6rem,4vw,2.4rem);box-shadow:0 24px 60px -15px rgba(0,0,0,.85)}
+.modal-box{position:relative;width:100%;max-width:740px;background:var(--bg2);border:1px solid var(--edge);border-radius:26px;padding:clamp(1.6rem,4vw,2.4rem);box-shadow:0 24px 60px -15px rgba(0,0,0,.85)}
 .modal-close{position:absolute;top:1.1rem;right:1.1rem;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--surf);color:var(--tx);font-size:1.2rem;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:border-color .2s,background .2s}
 .modal-close:hover{border-color:var(--accs);background:var(--surf-hi)}
 .modal-box h3{font-size:clamp(1.5rem,3vw,2rem);margin-bottom:.4rem}
 .modal-box .lead{font-size:.94rem;margin-bottom:1.6rem}
 .modal-months{display:grid;grid-template-columns:repeat(3,1fr);gap:.9rem}
-.modal-m{background:var(--surf);border:1px solid var(--line);border-radius:18px;padding:1.25rem;text-align:center}
-.modal-m .tag{display:block;margin-bottom:.35rem}
-.modal-m b{display:block;font-family:"Playfair Display",Georgia,serif;font-size:1.2rem;font-weight:500;color:var(--tx);margin-bottom:.3rem}
-.modal-m small{display:block;font-size:.78rem;color:var(--mute);line-height:1.4}
+.modal-m{background:var(--surf);border:1px solid var(--line);border-radius:18px;padding:1.25rem;text-align:left;display:flex;flex-direction:column}
+.modal-m .tag{display:block;margin-bottom:.25rem}
+.modal-m h4{font-family:"Playfair Display",Georgia,serif;font-size:1.25rem;font-weight:500;color:var(--tx);margin-bottom:.75rem}
+.modal-m ul{list-style:none;display:grid;gap:.45rem;margin-bottom:.85rem}
+.modal-m li{font-size:.83rem;color:var(--mute);line-height:1.35;padding-left:.85rem;position:relative}
+.modal-m li::before{content:"·";position:absolute;left:0;color:var(--accs);font-weight:600}
+.modal-m .hito{margin-top:auto;padding-top:.7rem;border-top:1px solid var(--line);font-size:.76rem;color:var(--yel);font-weight:500}
 
 .statement{padding:clamp(4.5rem,9vw,7.5rem) 0}
 .statement p{font-family:"Playfair Display",Georgia,serif;font-size:clamp(1.9rem,4.4vw,3.4rem);line-height:1.2;max-width:20em}
@@ -420,7 +437,7 @@ footer small a:hover{color:var(--tx)}
       <h3>De la idea a la <em>acción</em></h3>
       <p>Se ingresa con postulación a beca y una entrevista previa. Combinamos formación en nuestra academia web, líderes inspiradoras de Latinoamérica y un cierre con Pitch Day frente a juradas referentes.</p>
     </div>
-    <button type="button" class="link" id="open-clases" style="background:none;border:0;cursor:pointer;font-family:inherit;font-size:.94rem;padding:.3rem 0">Ver recorrido de 3 meses</button>
+    <button type="button" class="toc-trigger" id="open-clases">Ver recorrido de 3 meses</button>
   </div>
 
   <div class="toc-flow">
@@ -732,23 +749,40 @@ document.addEventListener('DOMContentLoaded',function(){
   <div class="modal-box">
     <button type="button" class="modal-close" id="close-clases" aria-label="Cerrar ventana">&times;</button>
     <p class="eyebrow">Ideantes · 3 meses</p>
-    <h3 id="t-clases-modal">Recorrido del <em>programa</em></h3>
-    <p class="lead">Títulos principales de cada mes, con encuentros sincrónicos y práctica en la academia.</p>
+    <h3 id="t-clases-modal">Clases por <em>mes</em></h3>
+    <p class="lead">Títulos de cada encuentro del programa, combinando sesiones sincrónicas y práctica en la academia.</p>
     <div class="modal-months">
       <div class="modal-m">
         <span class="tag">Mes 1</span>
-        <b>Identidad</b>
-        <small>Idea núcleo en una página</small>
+        <h4>Identidad</h4>
+        <ul>
+          <li>Tu historia: ¿Qué te trajo hasta acá?</li>
+          <li>Ideación: ¿Cuál es tu idea?</li>
+          <li>Escritura + Voz: El cuerpo del mensaje</li>
+        </ul>
+        <p class="hito">Entregable: Claridad en la Idea Núcleo</p>
       </div>
       <div class="modal-m">
         <span class="tag">Mes 2</span>
-        <b>Estructura</b>
-        <small>Video de estructura y guion</small>
+        <h4>Estructura</h4>
+        <ul>
+          <li>Introspección: Prácticas de expresión</li>
+          <li>Storytelling: Estructura y narrativa</li>
+          <li>Oratoria: Técnicas de expresión</li>
+          <li>Sin permiso: Comunicar con seguridad</li>
+        </ul>
+        <p class="hito">Entregable: Video de Estructura y Guion</p>
       </div>
       <div class="modal-m">
         <span class="tag">Mes 3</span>
-        <b>Impacto</b>
-        <small>El Pitch Final</small>
+        <h4>Impacto</h4>
+        <ul>
+          <li>Feedback: Grabaciones y ajustes</li>
+          <li>Pitch Personal: Tu presentación</li>
+          <li>Presencia Digital: Redes y marca</li>
+          <li>Ensayos: Ajustes finales</li>
+        </ul>
+        <p class="hito">Entregable: El Pitch Final</p>
       </div>
     </div>
   </div>
