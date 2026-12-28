@@ -129,20 +129,21 @@ header{position:sticky;top:0;z-index:50;padding:.75rem 1rem 0}
 .cd small{font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
 .adcard .actions{justify-content:center;margin-top:1.3rem}
 
-/* === Círculos de Líderes y Juradas de Ideantes === */
-.leaders-block{margin-top:3.2rem;padding-top:2.8rem;border-top:1px solid var(--line)}
-.leaders-head{display:flex;justify-content:space-between;align-items:flex-end;gap:1.5rem;flex-wrap:wrap;margin-bottom:2rem}
-.leaders-head h3{font-size:clamp(1.5rem,2.6vw,2rem);margin-bottom:.35rem}
-.leaders-head p{color:var(--mute);font-size:.94rem;max-width:38em}
-.leaders-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:1.5rem 1.2rem;margin-bottom:2.8rem}
-.leader-card{display:flex;flex-direction:column;align-items:center;text-align:center;gap:.45rem;text-decoration:none}
-.leader-ring{position:relative;width:116px;height:116px;border-radius:50%;padding:3px;background:linear-gradient(135deg,var(--acc),#842ce0 60%,var(--yel));transition:transform .25s,box-shadow .25s}
-.leader-ring img,.leader-placeholder{width:100%;height:100%;border-radius:50%;object-fit:cover;object-position:center 20%;border:3px solid var(--bg);display:block}
-.leader-placeholder{display:flex;align-items:center;justify-content:center;background:var(--bg2);font-family:"Playfair Display",Georgia,serif;font-size:1.7rem;color:var(--accs)}
-.leader-card:hover .leader-ring{transform:translateY(-4px);box-shadow:0 12px 26px -8px rgba(201,48,192,.55)}
-.leader-card b{font-size:.94rem;font-weight:600;color:var(--tx);line-height:1.25}
-.leader-card span{font-size:.79rem;color:var(--mute);line-height:1.35}
-.leader-badge{font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;font-weight:600;color:var(--yel);margin-top:.1rem}
+/* === Círculos: Teoría del Cambio de Ideantes === */
+.toc-block{margin-top:3.2rem;padding-top:2.8rem;border-top:1px solid var(--line)}
+.toc-head{margin-bottom:2rem}
+.toc-head .eyebrow{margin-bottom:.6rem}
+.toc-head h3{font-size:clamp(1.5rem,2.6vw,2rem);margin-bottom:.35rem}
+.toc-head p{color:var(--mute);font-size:.94rem;max-width:44em}
+.toc-flow{display:grid;grid-template-columns:repeat(6,1fr);gap:.9rem;align-items:start}
+.toc-step{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:.6rem}
+.toc-step:not(:last-child)::after{content:"→";position:absolute;top:38px;right:-.65rem;color:var(--accs);font-size:1rem;font-weight:500;opacity:.7}
+.toc-circle{width:104px;height:104px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:.6rem;background:var(--surf);border:1px solid var(--edge);transition:transform .25s,border-color .25s,background .25s}
+.toc-step:hover .toc-circle{transform:translateY(-4px);border-color:var(--accs);background:var(--surf-hi)}
+.toc-step.highlight .toc-circle{background:linear-gradient(135deg,rgba(201,48,192,.22),rgba(132,44,224,.18));border:1.5px solid var(--accs);box-shadow:0 10px 26px -10px rgba(201,48,192,.55)}
+.toc-num{font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:var(--yel);margin-bottom:.15rem}
+.toc-circle b{font-family:"Playfair Display",Georgia,serif;font-size:.98rem;font-weight:500;color:var(--tx);line-height:1.15}
+.toc-step p{font-size:.78rem;color:var(--mute);line-height:1.42;max-width:165px}
 
 .statement{padding:clamp(4.5rem,9vw,7.5rem) 0}
 .statement p{font-family:"Playfair Display",Georgia,serif;font-size:clamp(1.9rem,4.4vw,3.4rem);line-height:1.2;max-width:20em}
@@ -281,6 +282,10 @@ footer small a:hover{color:var(--tx)}
 .exp-bl small{display:block;color:var(--mute);font-size:.84rem}
 .exp-bl .y{color:var(--yel);font-size:.8rem;letter-spacing:.12em;font-weight:600;padding-top:.15rem}
 
+@media(max-width:960px){
+  .toc-flow{grid-template-columns:repeat(3,1fr);gap:1.8rem 1rem}
+  .toc-step::after{display:none}
+}
 @media(max-width:860px){
  .cta-inline{display:block}
  .hero{display:block;min-height:0;padding:0 0 3rem}
@@ -301,12 +306,12 @@ footer small a:hover{color:var(--tx)}
  .nav{padding:.48rem .6rem .48rem 1rem}
  .nav-cta{display:none}
  #menu{left:0;right:0;min-width:0}
- .leaders-grid{grid-template-columns:repeat(2,1fr);gap:1.4rem 1rem}
- .leader-ring{width:98px;height:98px}
+ .toc-flow{grid-template-columns:repeat(2,1fr);gap:1.5rem .85rem}
+ .toc-circle{width:96px;height:96px}
 }
 @media(prefers-reduced-motion:reduce){
  html{scroll-behavior:auto}
- .btn,summary::after,.col{transition:none}
+ .btn,summary::after,.col,.toc-circle{transition:none}
  .rv{opacity:1;transform:none;transition:none}
 }
 </style>
@@ -391,95 +396,60 @@ footer small a:hover{color:var(--tx)}
 </div>
 </div>
 
-<div class="wrap leaders-block">
-  <!-- Bloque 1: Líderes inspiradoras -->
-  <div class="leaders-head rv">
-    <div>
-      <p class="eyebrow">Red de mentoras</p>
-      <h3>Líderes inspiradoras</h3>
-      <p>Mujeres referentes de Latinoamérica que comparten su recorrido en los encuentros en vivo para inspirar a las Ideantes.</p>
-    </div>
+<div class="wrap toc-block">
+  <div class="toc-head rv">
+    <p class="eyebrow">Teoría del cambio</p>
+    <h3>De la idea a la <em>acción</em></h3>
+    <p>Cada edición dura 3 meses y combina formación en nuestra academia web, encuentros con líderes inspiradoras de Latinoamérica y un cierre con Pitch Day frente a juradas referentes.</p>
   </div>
 
-  <div class="leaders-grid">
-    <div class="leader-card rv">
-      <div class="leader-ring">
-        <!-- Cuando tengas la foto, reemplazá el div por: <img src="fotos/nombre-lider.jpg" alt="Nombre Apellido"> -->
-        <div class="leader-placeholder">L1</div>
+  <div class="toc-flow">
+    <div class="toc-step rv">
+      <div class="toc-circle">
+        <span class="toc-num">01</span>
+        <b>Problema</b>
       </div>
-      <b>Nombre Apellido</b>
-      <span>Rol / Organización · País</span>
+      <p>Mujeres con ideas y potencial, pero con barreras para comunicarlas y ejecutarlas.</p>
     </div>
 
-    <div class="leader-card rv">
-      <div class="leader-ring">
-        <div class="leader-placeholder">L2</div>
+    <div class="toc-step rv">
+      <div class="toc-circle">
+        <span class="toc-num">02</span>
+        <b>Academia</b>
       </div>
-      <b>Nombre Apellido</b>
-      <span>Rol / Organización · País</span>
+      <p>Becas completas, academia web propia, metodología de oratoria, pitch y liderazgo.</p>
     </div>
 
-    <div class="leader-card rv">
-      <div class="leader-ring">
-        <div class="leader-placeholder">L3</div>
+    <div class="toc-step rv">
+      <div class="toc-circle">
+        <span class="toc-num">03</span>
+        <b>Red viva</b>
       </div>
-      <b>Nombre Apellido</b>
-      <span>Rol / Organización · País</span>
+      <p>Encuentros con líderes inspiradoras de LATAM, mentoría y devolución entre pares.</p>
     </div>
 
-    <div class="leader-card rv">
-      <div class="leader-ring">
-        <div class="leader-placeholder">L4</div>
+    <div class="toc-step rv">
+      <div class="toc-circle">
+        <span class="toc-num">04</span>
+        <b>Pitch Day</b>
       </div>
-      <b>Nombre Apellido</b>
-      <span>Rol / Organización · País</span>
-    </div>
-  </div>
-
-  <!-- Bloque 2: Juradas del Pitch Day -->
-  <div class="leaders-head rv">
-    <div>
-      <p class="eyebrow">Cierre con Pitch Day</p>
-      <h3>Juradas líderes</h3>
-      <p>El programa termina con un Pitch Day frente a referentes de innovación, emprendimiento y comunicación que dan feedback real.</p>
-    </div>
-  </div>
-
-  <div class="leaders-grid" style="margin-bottom:0">
-    <div class="leader-card rv">
-      <div class="leader-ring">
-        <div class="leader-placeholder">J1</div>
-      </div>
-      <b>Nombre Apellido</b>
-      <span>Rol / Organización · País</span>
-      <span class="leader-badge">Jurada</span>
+      <p>Presentación final frente a juradas líderes que dan feedback real y abren puertas.</p>
     </div>
 
-    <div class="leader-card rv">
-      <div class="leader-ring">
-        <div class="leader-placeholder">J2</div>
+    <div class="toc-step highlight rv">
+      <div class="toc-circle">
+        <span class="toc-num">05</span>
+        <b>Resultados</b>
       </div>
-      <b>Nombre Apellido</b>
-      <span>Rol / Organización · País</span>
-      <span class="leader-badge">Jurada</span>
+      <p>Pitchean proyectos, aplican a programas como Emprelatam o disertan en sus universidades.</p>
     </div>
 
-    <div class="leader-card rv">
-      <div class="leader-ring">
-        <div class="leader-placeholder">J3</div>
+    <div class="toc-step rv">
+      <div class="toc-circle">
+        <span class="toc-num">06</span>
+        <b>Impacto</b>
       </div>
-      <b>Nombre Apellido</b>
-      <span>Rol / Organización · País</span>
-      <span class="leader-badge">Jurada</span>
-    </div>
-
-    <div class="leader-card rv">
-      <div class="leader-ring">
-        <div class="leader-placeholder">J4</div>
-      </div>
-      <b>Nombre Apellido</b>
-      <span>Rol / Organización · País</span>
-      <span class="leader-badge">Jurada</span>
+      <p>Más mujeres liderando emprendimientos e iniciativas en sus territorios.</p>
     </div>
   </div>
 </div>
