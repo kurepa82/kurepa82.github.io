@@ -129,22 +129,35 @@ header{position:sticky;top:0;z-index:50;padding:.75rem 1rem 0}
 .cd small{font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
 .adcard .actions{justify-content:center;margin-top:1.3rem}
 
-/* === Círculos: Recorrido de 3 meses de Ideantes === */
+/* === Círculos: Teoría del Cambio de Ideantes === */
 .toc-block{margin-top:3.2rem;padding-top:2.8rem;border-top:1px solid var(--line)}
-.toc-head{margin-bottom:2.2rem}
+.toc-head{margin-bottom:2rem}
 .toc-head .eyebrow{margin-bottom:.6rem}
 .toc-head h3{font-size:clamp(1.5rem,2.6vw,2rem);margin-bottom:.35rem}
 .toc-head p{color:var(--mute);font-size:.94rem;max-width:44em}
-.toc-flow{display:grid;grid-template-columns:repeat(3,1fr);gap:1.6rem 1.4rem;align-items:start}
-.toc-step{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:.75rem}
-.toc-step:not(:last-child)::after{content:"→";position:absolute;top:50px;right:-.95rem;color:var(--accs);font-size:1.15rem;font-weight:500;opacity:.75}
-.toc-circle{width:128px;height:128px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:.8rem;background:var(--surf);border:1px solid var(--edge);transition:transform .25s,border-color .25s,background .25s}
+.toc-flow{display:grid;grid-template-columns:repeat(6,1fr);gap:.9rem;align-items:start}
+.toc-step{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:.6rem}
+.toc-step:not(:last-child)::after{content:"→";position:absolute;top:38px;right:-.65rem;color:var(--accs);font-size:1rem;font-weight:500;opacity:.7}
+.toc-circle{width:104px;height:104px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:.6rem;background:var(--surf);border:1px solid var(--edge);transition:transform .25s,border-color .25s,background .25s}
 .toc-step:hover .toc-circle{transform:translateY(-4px);border-color:var(--accs);background:var(--surf-hi)}
 .toc-step.highlight .toc-circle{background:linear-gradient(135deg,rgba(201,48,192,.22),rgba(132,44,224,.18));border:1.5px solid var(--accs);box-shadow:0 10px 26px -10px rgba(201,48,192,.55)}
-.toc-num{font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:var(--yel);margin-bottom:.2rem}
-.toc-circle b{font-family:"Playfair Display",Georgia,serif;font-size:1.15rem;font-weight:500;color:var(--tx);line-height:1.15}
-.toc-step p{font-size:.86rem;color:var(--mute);line-height:1.5;max-width:260px}
-.toc-entregable{display:inline-block;margin-top:.2rem;font-size:.75rem;color:var(--accs);font-weight:500}
+.toc-num{font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:var(--yel);margin-bottom:.15rem}
+.toc-circle b{font-family:"Playfair Display",Georgia,serif;font-size:.98rem;font-weight:500;color:var(--tx);line-height:1.15}
+.toc-step p{font-size:.78rem;color:var(--mute);line-height:1.42;max-width:165px}
+
+/* === Ventana pop-up (modal) de los 3 meses === */
+.modal-overlay{position:fixed;inset:0;z-index:200;display:none;align-items:center;justify-content:center;padding:1.25rem;background:rgba(10,6,14,.78);backdrop-filter:blur(10px)}
+.modal-overlay.open{display:flex}
+.modal-box{position:relative;width:100%;max-width:680px;background:var(--bg2);border:1px solid var(--edge);border-radius:26px;padding:clamp(1.6rem,4vw,2.4rem);box-shadow:0 24px 60px -15px rgba(0,0,0,.85)}
+.modal-close{position:absolute;top:1.1rem;right:1.1rem;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--surf);color:var(--tx);font-size:1.2rem;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:border-color .2s,background .2s}
+.modal-close:hover{border-color:var(--accs);background:var(--surf-hi)}
+.modal-box h3{font-size:clamp(1.5rem,3vw,2rem);margin-bottom:.4rem}
+.modal-box .lead{font-size:.94rem;margin-bottom:1.6rem}
+.modal-months{display:grid;grid-template-columns:repeat(3,1fr);gap:.9rem}
+.modal-m{background:var(--surf);border:1px solid var(--line);border-radius:18px;padding:1.25rem;text-align:center}
+.modal-m .tag{display:block;margin-bottom:.35rem}
+.modal-m b{display:block;font-family:"Playfair Display",Georgia,serif;font-size:1.2rem;font-weight:500;color:var(--tx);margin-bottom:.3rem}
+.modal-m small{display:block;font-size:.78rem;color:var(--mute);line-height:1.4}
 
 .statement{padding:clamp(4.5rem,9vw,7.5rem) 0}
 .statement p{font-family:"Playfair Display",Georgia,serif;font-size:clamp(1.9rem,4.4vw,3.4rem);line-height:1.2;max-width:20em}
@@ -283,6 +296,10 @@ footer small a:hover{color:var(--tx)}
 .exp-bl small{display:block;color:var(--mute);font-size:.84rem}
 .exp-bl .y{color:var(--yel);font-size:.8rem;letter-spacing:.12em;font-weight:600;padding-top:.15rem}
 
+@media(max-width:960px){
+  .toc-flow{grid-template-columns:repeat(3,1fr);gap:1.8rem 1rem}
+  .toc-step::after{display:none}
+}
 @media(max-width:860px){
  .cta-inline{display:block}
  .hero{display:block;min-height:0;padding:0 0 3rem}
@@ -297,14 +314,17 @@ footer small a:hover{color:var(--tx)}
  .pr{grid-template-columns:1fr;gap:.2rem}.pr i{display:none}
  .price{position:static;padding:1.8rem}
  .cd div{flex:1;min-width:0}
- .toc-flow{grid-template-columns:1fr;gap:2rem}
- .toc-step::after{display:none}
  footer .wrap{flex-direction:column;text-align:center}
+}
+@media(max-width:640px){
+  .modal-months{grid-template-columns:1fr}
 }
 @media(max-width:600px){
  .nav{padding:.48rem .6rem .48rem 1rem}
  .nav-cta{display:none}
  #menu{left:0;right:0;min-width:0}
+ .toc-flow{grid-template-columns:repeat(2,1fr);gap:1.5rem .85rem}
+ .toc-circle{width:96px;height:96px}
 }
 @media(prefers-reduced-motion:reduce){
  html{scroll-behavior:auto}
@@ -394,38 +414,62 @@ footer small a:hover{color:var(--tx)}
 </div>
 
 <div class="wrap toc-block">
-  <div class="toc-head rv">
-    <p class="eyebrow">El recorrido</p>
-    <h3>Cómo son los <em>3 meses</em></h3>
-    <p>Se ingresa con postulación a beca y una entrevista previa. Combinamos encuentros sincrónicos con líderes inspiradoras, práctica asincrónica en nuestra academia web y un cierre con Pitch Day frente a juradas referentes.</p>
+  <div class="toc-head rv" style="display:flex;justify-content:space-between;align-items:flex-end;gap:1.2rem;flex-wrap:wrap">
+    <div>
+      <p class="eyebrow">Teoría del cambio</p>
+      <h3>De la idea a la <em>acción</em></h3>
+      <p>Se ingresa con postulación a beca y una entrevista previa. Combinamos formación en nuestra academia web, líderes inspiradoras de Latinoamérica y un cierre con Pitch Day frente a juradas referentes.</p>
+    </div>
+    <button type="button" class="link" id="open-clases" style="background:none;border:0;cursor:pointer;font-family:inherit;font-size:.94rem;padding:.3rem 0">Ver recorrido de 3 meses</button>
   </div>
 
   <div class="toc-flow">
     <div class="toc-step rv">
       <div class="toc-circle">
-        <span class="toc-num">Mes 1</span>
-        <b>Identidad</b>
+        <span class="toc-num">01</span>
+        <b>Problema</b>
       </div>
-      <p>Tu historia, ideación y el cuerpo del mensaje para definir con claridad qué te trajo hasta acá.</p>
-      <span class="toc-entregable">Hito: Idea núcleo en una página</span>
+      <p>Mujeres con ideas y potencial, pero con barreras para comunicarlas y ejecutarlas.</p>
     </div>
 
     <div class="toc-step rv">
       <div class="toc-circle">
-        <span class="toc-num">Mes 2</span>
-        <b>Estructura</b>
+        <span class="toc-num">02</span>
+        <b>Academia</b>
       </div>
-      <p>Introspección, storytelling y técnicas de oratoria para comunicar tu idea con seguridad.</p>
-      <span class="toc-entregable">Hito: Video de estructura y guion</span>
+      <p>Postulación a beca y entrevista, academia web propia, metodología de oratoria, pitch y liderazgo.</p>
+    </div>
+
+    <div class="toc-step rv">
+      <div class="toc-circle">
+        <span class="toc-num">03</span>
+        <b>Red viva</b>
+      </div>
+      <p>Encuentros con líderes inspiradoras de LATAM, mentoría y devolución entre pares.</p>
+    </div>
+
+    <div class="toc-step rv">
+      <div class="toc-circle">
+        <span class="toc-num">04</span>
+        <b>Pitch Day</b>
+      </div>
+      <p>Presentación final frente a juradas líderes que dan feedback real y abren puertas.</p>
     </div>
 
     <div class="toc-step highlight rv">
       <div class="toc-circle">
-        <span class="toc-num">Mes 3</span>
+        <span class="toc-num">05</span>
+        <b>Resultados</b>
+      </div>
+      <p>Pitchean proyectos, aplican a programas como Emprelatam o disertan en sus universidades.</p>
+    </div>
+
+    <div class="toc-step rv">
+      <div class="toc-circle">
+        <span class="toc-num">06</span>
         <b>Impacto</b>
       </div>
-      <p>Feedback, pitch personal, presencia digital y ensayos frente a juradas líderes en el Pitch Day.</p>
-      <span class="toc-entregable">Hito: El Pitch Final</span>
+      <p>Más mujeres liderando emprendimientos e iniciativas en sus territorios.</p>
     </div>
   </div>
 </div>
@@ -684,6 +728,32 @@ document.addEventListener('DOMContentLoaded',function(){
 </div>
 </footer>
 
+<div class="modal-overlay" id="clases-modal" role="dialog" aria-modal="true" aria-labelledby="t-clases-modal">
+  <div class="modal-box">
+    <button type="button" class="modal-close" id="close-clases" aria-label="Cerrar ventana">&times;</button>
+    <p class="eyebrow">Ideantes · 3 meses</p>
+    <h3 id="t-clases-modal">Recorrido del <em>programa</em></h3>
+    <p class="lead">Títulos principales de cada mes, con encuentros sincrónicos y práctica en la academia.</p>
+    <div class="modal-months">
+      <div class="modal-m">
+        <span class="tag">Mes 1</span>
+        <b>Identidad</b>
+        <small>Idea núcleo en una página</small>
+      </div>
+      <div class="modal-m">
+        <span class="tag">Mes 2</span>
+        <b>Estructura</b>
+        <small>Video de estructura y guion</small>
+      </div>
+      <div class="modal-m">
+        <span class="tag">Mes 3</span>
+        <b>Impacto</b>
+        <small>El Pitch Final</small>
+      </div>
+    </div>
+  </div>
+</div>
+
 <script>
 (function(){
 var $=function(i){return document.getElementById(i)};
@@ -722,6 +792,15 @@ var pr=$('prog'),g=$('glow');
 addEventListener('scroll',function(){var h=document.documentElement;pr.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'},{passive:true});
 if(!reduce&&g){
  addEventListener('mousemove',function(e){var r=g.getBoundingClientRect();g.style.setProperty('--mx',(e.clientX-r.left)+'px');g.style.setProperty('--my',(e.clientY-r.top)+'px')},{passive:true});
+}
+
+/* pop-up recorrido 3 meses */
+var om=$('open-clases'),cm=$('clases-modal'),xm=$('close-clases');
+if(om&&cm&&xm){
+ om.addEventListener('click',function(){cm.classList.add('open')});
+ xm.addEventListener('click',function(){cm.classList.remove('open')});
+ cm.addEventListener('click',function(e){if(e.target===cm)cm.classList.remove('open')});
+ document.addEventListener('keydown',function(e){if(e.key==='Escape')cm.classList.remove('open')});
 }
 })();
 </script>
